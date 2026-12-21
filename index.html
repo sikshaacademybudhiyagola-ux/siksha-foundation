@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siksha Foundation &amp; Siksha Academy — Humanities, Skills &amp; Public Service Education</title>
+  <meta name="description" content="Siksha Foundation and its academic unit Siksha Academy empower BSEB students in Purnia and Bihar through Humanities mastery, government exam preparation, practical digital skills, and spoken English." />
+  <link rel="icon" type="image/jpeg" href="assets/emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Institutional Notice -->
+  <div class="announcement-bar" role="region" aria-label="Admissions notice">
+    <div class="container announcement-bar__inner">
+      <span class="announcement-bar__label" data-i18n="annLabel">Admissions 2026–28</span>
+      <span data-i18n="annText">Batch Samarth (BSEB Class 11th &amp; 12th Arts) begins Monday, August 24, 2026 at 6:00 PM IST.</span>
+      <button type="button" class="announcement-bar__link" data-open-inquiry="Scholarship Application" data-i18n="annCta">Apply for Scholarship →</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a href="#home" class="brand" aria-label="Siksha Foundation Home">
+        <span class="brand__seal">
+          <img src="assets/emblem.jpg" alt="Siksha Foundation Tree of Knowledge emblem" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">SIKSHA FOUNDATION</span>
+          <span class="brand__sub" data-i18n="brandSub">Siksha Academy · Purnia, Bihar</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about" class="nav__link" data-i18n="navAbout">About</a>
+        <a href="#programs" class="nav__link" data-i18n="navPrograms">Programs</a>
+        <a href="#classroom" class="nav__link" data-i18n="navClassroom">Live Classroom</a>
+        <a href="#vault" class="nav__link" data-i18n="navVault">Study Vault</a>
+        <a href="#involved" class="nav__link" data-i18n="navInvolved">Get Involved</a>
+        <a href="#contact" class="nav__link" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-toggle__btn is-active" data-lang="en" id="lang-en-btn">EN</button>
+          <button type="button" class="lang-toggle__btn" data-lang="hi" id="lang-hi-btn">हिं</button>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm btn--desktop" data-open-inquiry="Sponsor a Scholar" data-i18n="navDonate">Support Us</button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+      <a href="#about" class="mobile-drawer__link" data-i18n="navAbout">About</a>
+      <a href="#programs" class="mobile-drawer__link" data-i18n="navPrograms">Programs</a>
+      <a href="#classroom" class="mobile-drawer__link" data-i18n="navClassroom">Live Classroom</a>
+      <a href="#vault" class="mobile-drawer__link" data-i18n="navVault">Study Vault</a>
+      <a href="#involved" class="mobile-drawer__link" data-i18n="navInvolved">Get Involved</a>
+      <a href="#contact" class="mobile-drawer__link" data-i18n="navContact">Contact</a>
+    </nav>
+    <button type="button" class="btn btn--primary btn--full" data-open-inquiry="Sponsor a Scholar" data-i18n="navDonate">Support Us</button>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero__media">
+        <img src="assets/hero.jpg" alt="Indian students studying together with a mentor in a sunlit library classroom" />
+      </div>
+      <div class="hero__scrim"></div>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <span class="eyebrow eyebrow--light" data-i18n="heroEyebrow">Siksha Foundation &nbsp;·&nbsp; Purnia, Bihar</span>
+          <h1 class="hero__title" data-i18n="heroTitle">Arts as the bedrock of leadership and public service.</h1>
+          <p class="hero__motto" data-i18n="heroMotto">कला से सफलता तक — पढ़ाई भी, हुनर भी, सरकारी नौकरी भी।</p>
+          <p class="hero__subtitle" data-i18n="heroSubtitle">A mission-driven educational initiative preparing BSEB Class 11th &amp; 12th students across Purnia and Bihar with structured Humanities scholarship, competitive exam foundations, practical computer literacy, and spoken English.</p>
+          <div class="hero__actions">
+            <a href="#programs" class="btn btn--gold" id="hero-cta-programs" data-i18n="heroCtaPrimary">Explore Batch Samarth</a>
+            <button type="button" class="btn btn--outline-light" id="hero-cta-support" data-open-inquiry="Sponsor a Scholar" data-i18n="heroCtaSecondary">Support a Scholar</button>
+            <a href="https://drive.google.com/file/d/1bOVctzMRk8pVCvJUQ3VmYTG6N-XrbXKE/view" target="_blank" rel="noopener noreferrer" class="btn btn--text btn--text-light" id="hero-intro-video" data-i18n="heroWatchIntro">Watch Introduction ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__facts">
+        <div class="container hero__facts-grid">
+          <div class="hero-fact">
+            <span class="hero-fact__value">4</span>
+            <span class="hero-fact__label" data-i18n="fact1">Integrated Learning Pillars</span>
+          </div>
+          <div class="hero-fact">
+            <span class="hero-fact__value">2026–28</span>
+            <span class="hero-fact__label" data-i18n="fact2">Batch Samarth Academic Session</span>
+          </div>
+          <div class="hero-fact">
+            <span class="hero-fact__value" data-i18n="fact3Val">7 Days</span>
+            <span class="hero-fact__label" data-i18n="fact3">Structured Weekly Rhythm &amp; Tests</span>
+          </div>
+          <div class="hero-fact">
+            <span class="hero-fact__value">100%</span>
+            <span class="hero-fact__label" data-i18n="fact4">Non-Profit Educational Purpose</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Non-Profit Mission -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="editorial-frame">
+            <img src="assets/campus.jpg" alt="Community learning center courtyard in northern India with warm brick arches and trees" decoding="async" />
+            <div class="editorial-frame__caption">
+              <span>Siksha Foundation &amp; Siksha Academy</span>
+              <span>एक कदम सफलता की ओर</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow" data-i18n="aboutEyebrow">Our Mission &amp; Identity</span>
+            <h2 class="section-heading" data-i18n="aboutTitle">Reclaiming the dignity of Humanities education in Bihar.</h2>
+            <p class="section-lead" data-i18n="aboutLead">Siksha Foundation is a community-rooted educational initiative operating its flagship academic unit, Siksha Academy, to make structured, high-expectation learning accessible to Arts students across Purnia and Bihar.</p>
+
+            <div class="commitments">
+              <div class="commitment-row">
+                <span class="commitment-row__num">01</span>
+                <div>
+                  <h3 data-i18n="c1Title">Humanities for Civic Leadership</h3>
+                  <p data-i18n="c1Text">History, Political Science, Geography, and Economics taught not for rote recall, but as the analytical bedrock for UPSC, BPSC, and public policy careers.</p>
+                </div>
+              </div>
+              <div class="commitment-row">
+                <span class="commitment-row__num">02</span>
+                <div>
+                  <h3 data-i18n="c2Title">Disciplined Digital Access</h3>
+                  <p data-i18n="c2Text">A clean virtual learning ecosystem combining live interactive lectures, OMR drills, structured Google Drive study vaults, and weekly full-length assessments.</p>
+                </div>
+              </div>
+              <div class="commitment-row">
+                <span class="commitment-row__num">03</span>
+                <div>
+                  <h3 data-i18n="c3Title">Practical Skills &amp; Employability</h3>
+                  <p data-i18n="c3Text">Every scholar builds real-world capability alongside board exams through ADCA, Tally Prime, Google Workspace, AI literacy, and confident spoken English.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="governance-strip reveal">
+          <div class="governance-item">
+            <div class="governance-item__label" data-i18n="gov1Label">Structure</div>
+            <h4 data-i18n="gov1Title">Foundation &amp; Academy</h4>
+            <p data-i18n="gov1Text">Siksha Academy operates as the academic and virtual learning unit of Siksha Foundation, serving Class 11th &amp; 12th BSEB students and early competitive exam aspirants.</p>
+          </div>
+          <div class="governance-item">
+            <div class="governance-item__label" data-i18n="gov2Label">Academic Alignment</div>
+            <h4 data-i18n="gov2Title">Bihar Board &amp; National Standards</h4>
+            <p data-i18n="gov2Text">Curriculum maps directly to BSEB Arts (History, Pol. Science, Geography, Economics, Psychology, Sociology, Hindi &amp; English) and SSC, Railway, Police, and BPSC foundations.</p>
+          </div>
+          <div class="governance-item">
+            <div class="governance-item__label" data-i18n="gov3Label">Transparency</div>
+            <h4 data-i18n="gov3Title">Public Accountability</h4>
+            <p data-i18n="gov3Text">Annual academic outcomes, scholarship allocations, and official registration disclosures are maintained openly for parents, community partners, and supporters upon request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder's Letter -->
+    <section class="section section--tint" id="founder">
+      <div class="container">
+        <div class="founder-layout reveal">
+          <div class="founder-aside">
+            <div class="founder-seal">
+              <img src="assets/emblem.jpg" alt="Siksha Foundation official seal" decoding="async" />
+            </div>
+            <span class="eyebrow" data-i18n="founderEyebrow">Founder's Desk</span>
+            <h2 style="font-size: 2rem;" data-i18n="founderTitle">Message from the Founder</h2>
+            <blockquote class="founder-quote" data-i18n="founderQuote">
+              “Embrace the Arts with pride and purpose. It is not just an academic stream; it is your stepping stone to shaping the future of our country.”
+            </blockquote>
+            <button type="button" class="btn btn--outline btn--sm" id="toggle-letter-lang" data-letter-lang="en">हिन्दी में पढ़ें</button>
+          </div>
+
+          <article class="letter-card" id="founder-letter-en">
+            <p class="letter-card__salutation">Dear Students and Parents of Purnia and Bihar,</p>
+            <p>For too long, the Arts stream has been misunderstood as a secondary academic choice. We see it for what it truly is: the bedrock of leadership, governance, and societal change.</p>
+            <p>If your dream is to serve the nation as a civil servant, shape public policy, or lead as a modern professional, the Humanities provide the ultimate foundation. Subjects like History, Political Science, and Economics do more than just build knowledge; they develop the critical thinking, empathy, and analytical skills demanded by India's toughest competitive exams, including the UPSC.</p>
+            <p>Here in Bihar—a land historically known for producing exceptional scholars and administrators—we are committed to nurturing the next generation of visionary leaders. Embrace the Arts with pride and purpose. It is not just an academic stream; it is your stepping stone to shaping the future of our country.</p>
+            <div class="letter-card__signature">
+              <div>
+                <span class="letter-card__name">CA Ashu Kumar</span>
+                <span class="letter-card__role">Founder, Siksha Foundation &nbsp;·&nbsp; Purnia, Bihar</span>
+              </div>
+              <span class="letter-card__role">Warm regards</span>
+            </div>
+          </article>
+
+          <article class="letter-card devanagari" id="founder-letter-hi" hidden>
+            <p class="letter-card__salutation">पूर्णिया और बिहार के प्रिय विद्यार्थियों एवं अभिभावकों,</p>
+            <p>लंबे समय से कला (Arts) संकाय को एक द्वितीयक शैक्षणिक विकल्प के रूप में देखा जाता रहा है। लेकिन हम इसे उसके वास्तविक रूप में देखते हैं—नेतृत्व, शासन और सामाजिक परिवर्तन की आधारशिला।</p>
+            <p>यदि आपका सपना सिविल सेवक बनकर देश की सेवा करना, जननीति निर्माण करना या एक आधुनिक पेशेवर के रूप में नेतृत्व करना है, तो मानविकी (Humanities) आपको सर्वोत्तम नींव प्रदान करती है। इतिहास, राजनीति विज्ञान और अर्थशास्त्र जैसे विषय केवल ज्ञान ही नहीं बढ़ाते; बल्कि वे UPSC सहित भारत की सबसे कठिन प्रतियोगी परीक्षाओं के लिए आवश्यक आलोचनात्मक सोच, संवेदनशीलता और विश्लेषणात्मक क्षमता का विकास करते हैं।</p>
+            <p>बिहार की इस धरती पर—जो ऐतिहासिक रूप से महान विद्वानों और प्रशासकों की जननी रही है—हम दूरदर्शी नेतृत्व की अगली पीढ़ी को तैयार करने के लिए प्रतिबद्ध हैं। कला संकाय को गर्व और स्पष्ट उद्देश्य के साथ अपनाएँ। यह केवल एक विषय नहीं, बल्कि हमारे देश के भविष्य को संवारने की आपकी पहली सीढ़ी है।</p>
+            <div class="letter-card__signature">
+              <div>
+                <span class="letter-card__name">CA Ashu Kumar</span>
+                <span class="letter-card__role">संस्थापक, शिक्षा फ़ाउंडेशन &nbsp;·&nbsp; पूर्णिया, बिहार</span>
+              </div>
+              <span class="letter-card__role">सादर</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Pillar Programs & Batch Samarth -->
+    <section class="section" id="programs">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow" data-i18n="progEyebrow">Academic Ecosystem</span>
+            <h2 class="section-heading" data-i18n="progTitle">The Four-Pillar Curriculum</h2>
+            <p class="section-lead" data-i18n="progLead">Instead of treating school exams, government jobs, computers, and English as separate coaching tracks, Siksha Academy integrates all four into one disciplined student journey.</p>
+          </div>
+          <button type="button" class="btn btn--primary" data-open-inquiry="Student Admission — Batch Samarth" data-i18n="progApply">Apply for Batch Samarth</button>
+        </div>
+
+        <div class="flagship-banner reveal">
+          <div>
+            <span class="eyebrow eyebrow--light" data-i18n="batchEyebrow">Flagship Cohort &nbsp;·&nbsp; 2026–28 Session</span>
+            <h3 data-i18n="batchTitle">Batch Samarth — 11th &amp; 12th B.S.E.B. Arts</h3>
+            <p data-i18n="batchDesc">A structured two-year foundation beginning Monday, August 24, 2026 at 06:00 PM IST. Includes daily live classes, OMR drills, handwritten notes, weekend skill labs, and Sunday full-length mock tests.</p>
+          </div>
+          <button type="button" class="btn btn--gold" data-open-inquiry="Student Admission — Batch Samarth" data-i18n="batchCta">Register Interest →</button>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1 -->
+          <article class="pillar-card reveal">
+            <div class="pillar-card__media">
+              <img src="assets/pillar-arts.jpg" alt="Classic history and civics books with handwritten notes on a sunlit library desk" decoding="async" />
+            </div>
+            <div class="pillar-card__body">
+              <span class="pillar-tag pillar-tag--arts">Pillar 01 &nbsp;·&nbsp; Board Mastery</span>
+              <h3 data-i18n="p1Title">BSEB Arts Mastery (11th &amp; 12th)</h3>
+              <p class="pillar-card__desc" data-i18n="p1Desc">Deep conceptual mastery aligned with the Bihar School Examination Board, reinforced with chapter summaries, handwritten notes, previous year papers, and MCQ objective banks.</p>
+              <p class="pillar-subjects"><strong>Subjects:</strong> History, Political Science, Geography, Economics, Psychology, Sociology · Hindi (100 Marks) &amp; English (100 Marks).</p>
+              <div class="pillar-card__footer">
+                <button type="button" class="btn btn--outline btn--sm" data-open-pillar="arts">View Full Syllabus</button>
+                <a href="#vault" class="btn btn--text btn--sm" data-filter-vault="arts">Browse Notes →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="pillar-card reveal">
+            <div class="pillar-card__media">
+              <img src="assets/pillar-govt.jpg" alt="Young Indian scholars reviewing competitive exam notes and maps in a quiet reading hall" decoding="async" />
+            </div>
+            <div class="pillar-card__body">
+              <span class="pillar-tag pillar-tag--govt">Pillar 02 &nbsp;·&nbsp; Public Service Base</span>
+              <h3 data-i18n="p2Title">Govt. Exam Foundation</h3>
+              <p class="pillar-card__desc" data-i18n="p2Desc">Early preparation for SSC, Railway, Police, and BPSC examinations integrated directly alongside Class 11 &amp; 12 studies—including Bihar Special GK and zero-formula math drills.</p>
+              <p class="pillar-subjects"><strong>Focus:</strong> Indian History, Polity &amp; Constitution, Geography, Economy, Bihar GK, Quantitative Aptitude, Logical Reasoning &amp; Monthly Current Affairs.</p>
+              <div class="pillar-card__footer">
+                <button type="button" class="btn btn--outline btn--sm" data-open-pillar="govt">View Full Syllabus</button>
+                <a href="#vault" class="btn btn--text btn--sm" data-filter-vault="govt">Browse Notes →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="pillar-card reveal">
+            <div class="pillar-card__media">
+              <img src="assets/pillar-computer.jpg" alt="Students practicing digital literacy on laptops with guidance in a community lab" decoding="async" />
+            </div>
+            <div class="pillar-card__body">
+              <span class="pillar-tag pillar-tag--comp">Pillar 03 &nbsp;·&nbsp; Digital Literacy</span>
+              <h3 data-i18n="p3Title">Practical Computer Lab</h3>
+              <p class="pillar-card__desc" data-i18n="p3Desc">Hands-on workplace computing designed to make every Humanities student digitally fluent, office-ready, and confident using modern productivity and AI tools.</p>
+              <p class="pillar-subjects"><strong>Modules:</strong> Google Workspace, MS Office Suite, ADCA Course Modules, Tally Prime (Accounting with GST), AI Prompt Literacy &amp; Basic Graphic Design.</p>
+              <div class="pillar-card__footer">
+                <button type="button" class="btn btn--outline btn--sm" data-open-pillar="computer">View Full Syllabus</button>
+                <a href="#vault" class="btn btn--text btn--sm" data-filter-vault="computer">Browse Notes →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="pillar-card reveal">
+            <div class="pillar-card__media">
+              <img src="assets/pillar-english.jpg" alt="Students engaged in a confident spoken English and mentorship seminar" decoding="async" />
+            </div>
+            <div class="pillar-card__body">
+              <span class="pillar-tag pillar-tag--eng">Pillar 04 &nbsp;·&nbsp; Communication</span>
+              <h3 data-i18n="p4Title">Spoken English &amp; Life Skills</h3>
+              <p class="pillar-card__desc" data-i18n="p4Desc">Structured communication coaching helping students move past stage hesitation toward articulate speaking, strong interview presence, and disciplined time management.</p>
+              <p class="pillar-subjects"><strong>Training:</strong> Grammar &amp; Vocabulary, Pronunciation, Public Speaking, JAM (Just A Minute), Stage Fear Removal, Resume Writing &amp; Interview Prep.</p>
+              <div class="pillar-card__footer">
+                <button type="button" class="btn btn--outline btn--sm" data-open-pillar="english">View Full Syllabus</button>
+                <a href="#vault" class="btn btn--text btn--sm" data-filter-vault="english">Browse Notes →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Guided Academic Mentors -->
+        <div class="mentors-block reveal">
+          <span class="eyebrow" data-i18n="mentorsEyebrow">Faculty &amp; AI-Assisted Study Guides</span>
+          <h3 class="section-heading" style="font-size: 2rem;" data-i18n="mentorsTitle">24/7 academic revision alongside live teaching</h3>
+          <p class="section-lead" data-i18n="mentorsLead">Every live faculty lecture is reinforced by dedicated AI-assisted study guides structured around the 2026–28 BSEB Arts curriculum for doubt revision and objective drills.</p>
+
+          <div class="mentors-grid">
+            <article class="mentor-card">
+              <div class="mentor-card__meta">
+                <span>AI GUIDE · ARTS CORE</span>
+                <span>2026–28</span>
+              </div>
+              <h4>Dr. Vivek Sharma (AI)</h4>
+              <p class="mentor-card__role">History &amp; Political Science</p>
+              <p>Guides structured chronological revision from the 1857 Revolt through Modern Indian Polity, connecting board chapters directly to competitive exam themes.</p>
+              <span class="mentor-card__note">Supports Pillar 01 &amp; Pillar 02</span>
+            </article>
+
+            <article class="mentor-card">
+              <div class="mentor-card__meta">
+                <span>ID: M1-ARTS-HCP11</span>
+                <span>2026–28</span>
+              </div>
+              <h4>Prof. Meera Menon (AI)</h4>
+              <p class="mentor-card__role">History, Civics &amp; Drill Practice</p>
+              <p>Assists students with interactive revision prompts, constitutional concept checks, civics drills, and organized study-material walkthroughs.</p>
+              <span class="mentor-card__note">Supports Pillar 01 Objective Drills</span>
+            </article>
+
+            <article class="mentor-card">
+              <div class="mentor-card__meta">
+                <span>AI GUIDE · LANGUAGES</span>
+                <span>200 MARKS</span>
+              </div>
+              <h4>Language &amp; Grammar Mentor (AI)</h4>
+              <p class="mentor-card__role">Hindi (100) &amp; English (100)</p>
+              <p>Dedicated revision companion for compulsory BSEB language papers, grammar precision, daily vocabulary building, and essay structure practice.</p>
+              <span class="mentor-card__note">Supports Pillar 01 &amp; Pillar 04</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Classroom Hall -->
+    <section class="section section--dark" id="classroom">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow eyebrow--light" data-i18n="classEyebrow">Virtual Learning Hub</span>
+            <h2 class="section-heading" data-i18n="classTitle">Live Classroom Hall</h2>
+            <p class="section-lead" style="color: rgba(250, 247, 242, 0.8);" data-i18n="classLead">Our daily interactive timetable blends Humanities lectures, government exam practice, computer lab modules, and spoken English—all conducted live via Google Meet with disciplined classroom protocol.</p>
+          </div>
+          <button type="button" class="btn btn--gold" id="open-join-modal" data-i18n="classJoinBtn">Enter Live Classroom</button>
+        </div>
+
+        <div class="classroom-topbar reveal">
+          <div class="live-status">
+            <span class="live-status__label" id="session-status-label">IST Schedule Monitor</span>
+            <span class="live-status__clock" id="ist-clock">Loading IST time…</span>
+            <span class="live-status__next" id="next-class-text">Checking next scheduled Batch Samarth session…</span>
+          </div>
+          <div class="hero__actions">
+            <span style="font-size: 0.82rem; color: rgba(250, 247, 242, 0.72);">Registered Student Email Required</span>
+            <button type="button" class="btn btn--outline-light btn--sm" id="open-checklist-btn">Pre-Class Checklist</button>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Timetable filter">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-schedule-tab="all">Full Week</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-schedule-tab="core">Mon – Thu (Core)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-schedule-tab="skills">Fri – Sat (Skills)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-schedule-tab="test">Sunday (Mock Test)</button>
+        </div>
+
+        <div class="schedule-grid reveal">
+          <article class="schedule-card" data-schedule-group="core">
+            <div class="schedule-card__days">Monday – Thursday</div>
+            <h3>Arts &amp; Govt. Prep Core</h3>
+            <ul class="session-list">
+              <li>
+                <span class="session-item__time">06:00 PM – 06:45 PM IST</span>
+                <span class="session-item__title">BSEB Arts Core Lecture</span>
+                <span class="session-item__meta">History, Political Science &amp; Geography</span>
+              </li>
+              <li>
+                <span class="session-item__time">06:45 PM – 07:05 PM IST</span>
+                <span class="session-item__title">Govt. Exam GK Special</span>
+                <span class="session-item__meta">General Studies &amp; Bihar GK Foundation</span>
+              </li>
+              <li>
+                <span class="session-item__time">07:05 PM – 07:15 PM IST</span>
+                <span class="session-item__title">Live OMR Drill Session</span>
+                <span class="session-item__meta">Timed objective MCQ speed practice</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="schedule-card" data-schedule-group="skills">
+            <div class="schedule-card__days">Friday – Saturday</div>
+            <h3>Skill Enhancement Lab</h3>
+            <ul class="session-list">
+              <li>
+                <span class="session-item__time">06:00 PM – 06:45 PM IST</span>
+                <span class="session-item__title">Speed Math Calculations</span>
+                <span class="session-item__meta">Zero-formula quantitative aptitude tricks</span>
+              </li>
+              <li>
+                <span class="session-item__time">06:45 PM – 07:05 PM IST</span>
+                <span class="session-item__title">Virtual Computer Lab</span>
+                <span class="session-item__meta">Google Workspace, ADCA, Tally &amp; AI tools</span>
+              </li>
+              <li>
+                <span class="session-item__time">07:05 PM – 07:15 PM IST</span>
+                <span class="session-item__title">Spoken English Practice</span>
+                <span class="session-item__meta">Pronunciation, vocabulary &amp; JAM speaking</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="schedule-card" data-schedule-group="test">
+            <div class="schedule-card__days">Sunday</div>
+            <h3>Assessment Day</h3>
+            <ul class="session-list">
+              <li>
+                <span class="session-item__time">10:00 AM IST (Sharp)</span>
+                <span class="session-item__title">Full-Length Mock Test</span>
+                <span class="session-item__meta">BSEB &amp; competitive exam pattern assessment covering weekly Arts, GK, and Aptitude lessons.</span>
+              </li>
+              <li>
+                <span class="session-item__time">Post-Session</span>
+                <span class="session-item__title">Study Vault Revision</span>
+                <span class="session-item__meta">Offline handwritten notes and recordings published after each live session in Google Drive.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Bilingual Virtual Classroom Protocol -->
+        <div class="protocol-block reveal">
+          <span class="eyebrow eyebrow--light">Official Learning Standards</span>
+          <h3 style="font-size: 1.85rem;">Virtual Classroom Protocol &nbsp;<span class="devanagari" style="font-size: 1.25rem; color: var(--gold-light); font-weight: 400;">| कक्षा अनुशासन</span></h3>
+          <div class="protocol-grid">
+            <div class="protocol-item">
+              <span class="protocol-item__num">RULE 01</span>
+              <h4>Punctuality</h4>
+              <p>Join Google Meet at least 5 minutes before the scheduled start time.</p>
+              <p class="protocol-item__hi">निर्धारित समय से कम से कम 5 मिनट पहले Google Meet में शामिल हों।</p>
+            </div>
+            <div class="protocol-item">
+              <span class="protocol-item__num">RULE 02</span>
+              <h4>Audio Discipline</h4>
+              <p>Keep your microphone muted at all times; unmute only when invited by the faculty.</p>
+              <p class="protocol-item__hi">हर समय माइक्रोफ़ोन म्यूट रखें। शिक्षक के कहने पर ही अनम्यूट करें।</p>
+            </div>
+            <div class="protocol-item">
+              <span class="protocol-item__num">RULE 03</span>
+              <h4>Academic Chat Only</h4>
+              <p>Use the chat box solely for topic-related academic questions. No personal messaging.</p>
+              <p class="protocol-item__hi">चैट बॉक्स का उपयोग केवल विषय से संबंधित प्रश्नों के लिए करें।</p>
+            </div>
+            <div class="protocol-item">
+              <span class="protocol-item__num">RULE 04</span>
+              <h4>Readiness</h4>
+              <p>Sit in a quiet space with your dedicated Siksha Academy notebook and pen ready.</p>
+              <p class="protocol-item__hi">कक्षा शुरू होने से पहले अपनी नोटबुक और पेन के साथ शांत जगह बैठें।</p>
+            </div>
+            <div class="protocol-item">
+              <span class="protocol-item__num">RULE 05</span>
+              <h4>Post-Class Revision</h4>
+              <p>Do not request notes mid-class. Access handwritten notes &amp; recordings in the Study Vault afterward.</p>
+              <p class="protocol-item__hi">सत्र के बाद Google Drive रिसोर्स हब से हस्तलिखित नोट्स प्राप्त करें।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Vault & E-Library -->
+    <section class="section section--surface" id="vault">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow" data-i18n="vaultEyebrow">Curated E-Library Index</span>
+            <h2 class="section-heading" data-i18n="vaultTitle">Study Vault &amp; Resource Hub</h2>
+            <p class="section-lead" data-i18n="vaultLead">Search the complete 4-pillar resource catalog and copy standard file naming codes used across the authorized Google Drive folders.</p>
+          </div>
+          <button type="button" class="btn btn--outline" data-open-inquiry="Study Vault Access Request">Request Vault Access</button>
+        </div>
+
+        <div class="vault-controls reveal">
+          <div class="search-box">
+            <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <label for="vault-search" class="sr-only">Search study resources</label>
+            <input type="search" id="vault-search" placeholder="Search subjects, notes, ADCA, Bihar GK, Hindi…" autocomplete="off" />
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter resources by pillar">
+            <button type="button" class="filter-chip is-active" data-vault-filter="all">All Pillars</button>
+            <button type="button" class="filter-chip" data-vault-filter="arts">BSEB Arts</button>
+            <button type="button" class="filter-chip" data-vault-filter="govt">Govt. Exams</button>
+            <button type="button" class="filter-chip" data-vault-filter="computer">Computer Lab</button>
+            <button type="button" class="filter-chip" data-vault-filter="english">Spoken English</button>
+          </div>
+        </div>
+
+        <div class="vault-table-wrap reveal">
+          <table class="vault-table" aria-label="Curated syllabus resource index">
+            <thead>
+              <tr>
+                <th>Resource &amp; Subject</th>
+                <th>Pillar</th>
+                <th>Format / Type</th>
+                <th>Standard File Code</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="vault-tbody">
+              <!-- Populated dynamically by app.js -->
+            </tbody>
+          </table>
+          <div class="vault-empty" id="vault-empty" hidden>No matching resources found. Try a different keyword or select “All Pillars”.</div>
+        </div>
+
+        <div class="vault-guidelines reveal">
+          <div class="guideline">
+            <h4>1. Authorized Access Only</h4>
+            <p>Sign into Google Drive with your registered student email address to view protected Siksha Academy folders.</p>
+          </div>
+          <div class="guideline">
+            <h4>2. Navigate by Pillar</h4>
+            <p>Materials are organized into four parent folders: BSEB Arts, Govt. Exams, Practical Computer Lab, and Spoken English.</p>
+          </div>
+          <div class="guideline">
+            <h4>3. Save Personal Copies</h4>
+            <p>Never edit shared originals directly. Download a copy to your device or add a shortcut to your personal Drive.</p>
+          </div>
+          <div class="guideline">
+            <h4>4. Naming Convention</h4>
+            <p>Every file follows <code class="code-pill">YYYY-MM-DD_Subject_Topic_Notes</code> for quick search by date and topic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-Profit Participation: Support, Volunteer, Partner -->
+    <section class="section" id="involved">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow" data-i18n="invEyebrow">Community &amp; Philanthropy</span>
+            <h2 class="section-heading" data-i18n="invTitle">Join the mission to elevate every Arts scholar.</h2>
+            <p class="section-lead" data-i18n="invLead">As a non-profit educational initiative serving students in Purnia and Bihar, Siksha Foundation grows through generous supporters, committed volunteer mentors, and institutional partners.</p>
+          </div>
+        </div>
+
+        <div class="involved-grid reveal">
+          <article class="involved-card">
+            <span class="involved-card__num">01 &nbsp;·&nbsp; Support a Scholar</span>
+            <h3>Sponsor Education</h3>
+            <p>Help ensure financial circumstances never stop a motivated student from accessing structured classes, study kits, and mock assessments.</p>
+            <ul>
+              <li>Fund notebooks, printed OMR sheets &amp; mock series</li>
+              <li>Enable scholarship seats for deserving students</li>
+              <li>Strengthen community computer &amp; library tools</li>
+            </ul>
+            <button type="button" class="btn btn--primary involved-card__cta" data-open-inquiry="Sponsor a Scholar">Pledge Support</button>
+          </article>
+
+          <article class="involved-card">
+            <span class="involved-card__num">02 &nbsp;·&nbsp; Share Expertise</span>
+            <h3>Volunteer &amp; Mentor</h3>
+            <p>Educators, civil service aspirants, chartered accountants, engineers, and fluent speakers can dedicate a few hours each month to guide students.</p>
+            <ul>
+              <li>Host weekend Spoken English &amp; JAM sessions</li>
+              <li>Review History, Polity &amp; essay practice papers</li>
+              <li>Guide students on career &amp; competitive pathways</li>
+            </ul>
+            <button type="button" class="btn btn--outline involved-card__cta" data-open-inquiry="Volunteer / Mentor">Apply to Mentor</button>
+          </article>
+
+          <article class="involved-card">
+            <span class="involved-card__num">03 &nbsp;·&nbsp; Institutional Reach</span>
+            <h3>Partner With Us</h3>
+            <p>High schools, public libraries, youth clubs, and civic trusts across Bihar can collaborate to bring digital classrooms and skill labs to their learners.</p>
+            <ul>
+              <li>Co-host district-level mock tests &amp; seminars</li>
+              <li>Share Study Vault access with partner reading rooms</li>
+              <li>Build local digital literacy &amp; career workshops</li>
+            </ul>
+            <button type="button" class="btn btn--outline involved-card__cta" data-open-inquiry="Institutional Partnership">Start a Conversation</button>
+          </article>
+        </div>
+
+        <div class="scholarship-band reveal">
+          <div>
+            <h3>Merit &amp; Need-Based Scholarship Track</h3>
+            <p>Students entering BSEB Class 11th or 12th (Arts) from Purnia and across Bihar who demonstrate strong curiosity and financial need may apply for fee-waived Batch Samarth seats and full Study Vault access.</p>
+          </div>
+          <button type="button" class="btn btn--gold" data-open-inquiry="Scholarship Application">Request Scholarship Form</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Notice Board -->
+    <section class="section section--tint" id="notices">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow">Official Circulars</span>
+            <h2 class="section-heading">Notice Board &amp; Academic Calendar</h2>
+          </div>
+        </div>
+
+        <div class="notices-list reveal">
+          <article class="notice-row">
+            <span class="notice-row__date">24 AUG 2026</span>
+            <span class="notice-tag notice-tag--important">Important</span>
+            <div>
+              <h3 class="notice-row__title">Batch Samarth Classes Begin at 06:00 PM IST</h3>
+              <p class="notice-row__desc">Opening orientation and first Arts &amp; Govt. Prep Core session for BSEB Class 11th &amp; 12th (2026–28 session).</p>
+            </div>
+            <button type="button" class="btn btn--text btn--sm" data-open-inquiry="Student Admission — Batch Samarth">Enroll →</button>
+          </article>
+
+          <article class="notice-row">
+            <span class="notice-row__date">21 AUG 2026</span>
+            <span class="notice-tag">Study Vault</span>
+            <div>
+              <h3 class="notice-row__title">4-Pillar Digital E-Library Indexing Live</h3>
+              <p class="notice-row__desc">Structured syllabus folders updated with standardized naming codes for History, Polity, Bihar GK, ADCA, and Spoken English.</p>
+            </div>
+            <a href="#vault" class="btn btn--text btn--sm">Open Index →</a>
+          </article>
+
+          <article class="notice-row">
+            <span class="notice-row__date">EVERY SUNDAY</span>
+            <span class="notice-tag">Assessment</span>
+            <div>
+              <h3 class="notice-row__title">Weekly Full-Length Mock Tests at 10:00 AM Sharp</h3>
+              <p class="notice-row__desc">Mandatory weekly practice covering BSEB objective banks, General Studies, and quantitative speed drills.</p>
+            </div>
+            <a href="#classroom" class="btn btn--text btn--sm">View Schedule →</a>
+          </article>
+
+          <article class="notice-row">
+            <span class="notice-row__date">ROLLING</span>
+            <span class="notice-tag">Scholarships</span>
+            <div>
+              <h3 class="notice-row__title">Applications Open for Scholars, Mentors &amp; Partners</h3>
+              <p class="notice-row__desc">Community supporters, volunteer faculty, and Bihar schools can submit inquiries directly through the desk below.</p>
+            </div>
+            <button type="button" class="btn btn--text btn--sm" data-open-inquiry="Scholarship Application">Inquire →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Inquiry Desk -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <div>
+            <span class="eyebrow" data-i18n="contactEyebrow">Admissions &amp; Outreach Desk</span>
+            <h2 class="section-heading" data-i18n="contactTitle">Connect with Siksha Foundation</h2>
+            <p class="section-lead" data-i18n="contactLead">Whether you are a student seeking admission, a parent with questions about Batch Samarth, a volunteer educator, or a donor wishing to sponsor a scholar, we welcome your message.</p>
+
+            <div class="contact-details">
+              <div class="contact-detail-row">
+                <span class="contact-detail-row__label">Region &amp; Campus Focus</span>
+                <span>Purnia, Bihar, India &nbsp;·&nbsp; Virtual Learning Across Bihar</span>
+              </div>
+              <div class="contact-detail-row">
+                <span class="contact-detail-row__label">Official Video Channel</span>
+                <a href="https://www.youtube.com/@SIKSHAACADEMYBUDHIYAGOLA" target="_blank" rel="noopener noreferrer">Siksha Academy on YouTube ↗</a>
+              </div>
+              <div class="contact-detail-row">
+                <span class="contact-detail-row__label">Introduction Film</span>
+                <a href="https://drive.google.com/file/d/1bOVctzMRk8pVCvJUQ3VmYTG6N-XrbXKE/view" target="_blank" rel="noopener noreferrer">Watch Foundation Overview ↗</a>
+              </div>
+              <div class="contact-detail-row">
+                <span class="contact-detail-row__label">Live Class Hours</span>
+                <span>Mon–Sat: 06:00 PM – 07:15 PM IST &nbsp;·&nbsp; Sun: 10:00 AM IST</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Submit an Inquiry</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0 0 24px;">Prepare a structured request and receive an instant reference slip to save, print, or share with our admissions desk.</p>
+
+            <form id="inquiry-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="inq-name">Full Name *</label>
+                  <input type="text" id="inq-name" name="name" required placeholder="Your full name" />
+                </div>
+                <div class="form-field">
+                  <label for="inq-phone">Phone or Email *</label>
+                  <input type="text" id="inq-phone" name="contact" required placeholder="Mobile number or email" />
+                </div>
+                <div class="form-field">
+                  <label for="inq-type">Inquiry Category *</label>
+                  <select id="inq-type" name="type" required>
+                    <option value="Student Admission — Batch Samarth">Student Admission — Batch Samarth</option>
+                    <option value="Scholarship Application">Scholarship Application</option>
+                    <option value="Sponsor a Scholar">Sponsor a Scholar</option>
+                    <option value="Volunteer / Mentor">Volunteer / Mentor</option>
+                    <option value="Institutional Partnership">Institutional Partnership</option>
+                    <option value="Study Vault Access Request">Study Vault Access Request</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="inq-city">District / City</label>
+                  <input type="text" id="inq-city" name="city" placeholder="e.g., Purnia, Bihar" />
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="inq-message">Message or Details *</label>
+                  <textarea id="inq-message" name="message" rows="4" required placeholder="Share your class/stream, how you would like to contribute, or your question…"></textarea>
+                </div>
+              </div>
+              <div style="margin-top: 20px;">
+                <button type="submit" class="btn btn--primary btn--full" id="inq-submit-btn">Generate Inquiry Reference</button>
+              </div>
+              <p class="form-note">Note: This preview prepares a local printable reference slip without transmitting or storing your data on an external server.</p>
+            </form>
+
+            <div class="form-receipt" id="inquiry-receipt" hidden>
+              <h4 id="receipt-title">Inquiry Reference Ready</h4>
+              <p id="receipt-body"></p>
+              <div class="form-receipt__actions">
+                <button type="button" class="btn btn--primary btn--sm" id="copy-receipt-btn">Copy Summary</button>
+                <button type="button" class="btn btn--outline btn--sm" onclick="window.print()">Print Slip</button>
+                <button type="button" class="btn btn--text btn--sm" id="new-inquiry-btn">New Inquiry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="footer-brand__seal">
+              <img src="assets/emblem.jpg" alt="Siksha Foundation Emblem" loading="lazy" />
+            </span>
+            <div>
+              <span class="footer-brand__name">SIKSHA FOUNDATION</span>
+              <span class="footer-brand__motto">एक कदम सफलता की ओर</span>
+            </div>
+          </div>
+          <p style="font-size: 0.88rem; line-height: 1.7; max-width: 34ch; margin: 0;">Empowering Humanities students of Purnia and Bihar through disciplined education, practical computer literacy, communication skills, and public service preparation.</p>
+        </div>
+
+        <div>
+          <h4>Academics</h4>
+          <ul class="footer-links">
+            <li><a href="#programs">Batch Samarth (2026–28)</a></li>
+            <li><a href="#programs">4-Pillar Curriculum</a></li>
+            <li><a href="#classroom">Live Classroom Hall</a></li>
+            <li><a href="#vault">Study Vault &amp; E-Library</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Foundation</h4>
+          <ul class="footer-links">
+            <li><a href="#about">Our Mission &amp; Governance</a></li>
+            <li><a href="#founder">Message from the Founder</a></li>
+            <li><a href="#involved">Scholarships &amp; Support</a></li>
+            <li><a href="#notices">Official Notice Board</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="#contact">Admissions &amp; Outreach Desk</a></li>
+            <li><a href="https://www.youtube.com/@SIKSHAACADEMYBUDHIYAGOLA" target="_blank" rel="noopener noreferrer">YouTube Channel ↗</a></li>
+            <li><a href="https://drive.google.com/file/d/1bOVctzMRk8pVCvJUQ3VmYTG6N-XrbXKE/view" target="_blank" rel="noopener noreferrer">Introduction Film ↗</a></li>
+            <li><span>Purnia, Bihar, India</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Siksha Foundation · Siksha Academy (Academic &amp; Digital Learning Unit).</span>
+        <span>Non-Profit Educational Initiative · Purnia &amp; Bihar</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pillar Syllabus Detail Modal -->
+  <div class="modal-backdrop" id="pillar-modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pillar-modal-title">
+      <div class="modal__header">
+        <div>
+          <span class="eyebrow" id="pillar-modal-eyebrow" style="margin-bottom: 6px;">Curriculum Detail</span>
+          <h3 class="modal__title" id="pillar-modal-title">Pillar Syllabus</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal="pillar-modal-backdrop" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal__body" id="pillar-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Live Classroom Join / Readiness Modal -->
+  <div class="modal-backdrop" id="classroom-modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="classroom-modal-title">
+      <div class="modal__header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 6px;">Pre-Class Readiness</span>
+          <h3 class="modal__title" id="classroom-modal-title">Enter Live Classroom Hall</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal="classroom-modal-backdrop" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-secondary);">Confirm all five Siksha Academy classroom standards before entering your live Google Meet session (Mon–Sat 6:00 PM IST, Sun 10:00 AM IST).</p>
+        <div class="checklist" id="join-checklist">
+          <label class="checklist-item">
+            <input type="checkbox" class="join-check" />
+            <div><strong>1. Punctual &amp; Signed In</strong><span>I am using my registered student Google account 5 minutes prior to class.</span></div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="join-check" />
+            <div><strong>2. Microphone Muted</strong><span>I will keep my microphone muted unless invited by the instructor.</span></div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="join-check" />
+            <div><strong>3. Academic Chat Discipline</strong><span>I will use the live chat strictly for subject-related questions.</span></div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="join-check" />
+            <div><strong>4. Notebook &amp; Pen Ready</strong><span>I am seated in a quiet space with my Siksha Academy notebook.</span></div>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="join-check" />
+            <div><strong>5. Post-Class Vault Revision</strong><span>I will access handwritten notes and recordings from the Study Vault after class.</span></div>
+          </label>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+          <span id="checklist-status" style="font-size: 0.82rem; color: var(--ink-muted);">0 of 5 protocols confirmed</span>
+          <button type="button" class="btn btn--primary" id="confirm-join-btn" disabled>Proceed to Classroom Notice</button>
+        </div>
+        <div class="form-receipt" id="classroom-link-notice" hidden>
+          <h4>Ready for Live Session</h4>
+          <p>Your faculty shares the verified Google Meet link inside your registered student portal before each class block. Need access? Submit an admission request below.</p>
+          <button type="button" class="btn btn--gold btn--sm" id="classroom-request-access">Request Batch Samarth Access</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

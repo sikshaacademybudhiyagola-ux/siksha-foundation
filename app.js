@@ -1,0 +1,701 @@
+/* ==========================================================================
+   Siksha Foundation & Siksha Academy — Interactive Client Logic
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  /* ---------- Bilingual UI Dictionary (EN / HI) ---------- */
+  const I18N = {
+    en: {
+      annLabel: 'Admissions 2026–28',
+      annText: 'Batch Samarth (BSEB Class 11th & 12th Arts) begins Monday, August 24, 2026 at 6:00 PM IST.',
+      annCta: 'Apply for Scholarship →',
+      brandSub: 'Siksha Academy · Purnia, Bihar',
+      navAbout: 'About',
+      navPrograms: 'Programs',
+      navClassroom: 'Live Classroom',
+      navVault: 'Study Vault',
+      navInvolved: 'Get Involved',
+      navContact: 'Contact',
+      navDonate: 'Support Us',
+      heroEyebrow: 'Siksha Foundation · Purnia, Bihar',
+      heroTitle: 'Arts as the bedrock of leadership and public service.',
+      heroMotto: 'कला से सफलता तक — पढ़ाई भी, हुनर भी, सरकारी नौकरी भी।',
+      heroSubtitle: 'A mission-driven educational initiative preparing BSEB Class 11th & 12th students across Purnia and Bihar with structured Humanities scholarship, competitive exam foundations, practical computer literacy, and spoken English.',
+      heroCtaPrimary: 'Explore Batch Samarth',
+      heroCtaSecondary: 'Support a Scholar',
+      heroWatchIntro: 'Watch Introduction ↗',
+      fact1: 'Integrated Learning Pillars',
+      fact2: 'Batch Samarth Academic Session',
+      fact3Val: '7 Days',
+      fact3: 'Structured Weekly Rhythm & Tests',
+      fact4: 'Non-Profit Educational Purpose',
+      aboutEyebrow: 'Our Mission & Identity',
+      aboutTitle: 'Reclaiming the dignity of Humanities education in Bihar.',
+      aboutLead: 'Siksha Foundation is a community-rooted educational initiative operating its flagship academic unit, Siksha Academy, to make structured, high-expectation learning accessible to Arts students across Purnia and Bihar.',
+      c1Title: 'Humanities for Civic Leadership',
+      c1Text: 'History, Political Science, Geography, and Economics taught not for rote recall, but as the analytical bedrock for UPSC, BPSC, and public policy careers.',
+      c2Title: 'Disciplined Digital Access',
+      c2Text: 'A clean virtual learning ecosystem combining live interactive lectures, OMR drills, structured Google Drive study vaults, and weekly full-length assessments.',
+      c3Title: 'Practical Skills & Employability',
+      c3Text: 'Every scholar builds real-world capability alongside board exams through ADCA, Tally Prime, Google Workspace, AI literacy, and confident spoken English.',
+      gov1Label: 'Structure',
+      gov1Title: 'Foundation & Academy',
+      gov1Text: 'Siksha Academy operates as the academic and virtual learning unit of Siksha Foundation, serving Class 11th & 12th BSEB students and early competitive exam aspirants.',
+      gov2Label: 'Academic Alignment',
+      gov2Title: 'Bihar Board & National Standards',
+      gov2Text: 'Curriculum maps directly to BSEB Arts (History, Pol. Science, Geography, Economics, Psychology, Sociology, Hindi & English) and SSC, Railway, Police, and BPSC foundations.',
+      gov3Label: 'Transparency',
+      gov3Title: 'Public Accountability',
+      gov3Text: 'Annual academic outcomes, scholarship allocations, and official registration disclosures are maintained openly for parents, community partners, and supporters upon request.',
+      founderEyebrow: "Founder's Desk",
+      founderTitle: 'Message from the Founder',
+      founderQuote: '“Embrace the Arts with pride and purpose. It is not just an academic stream; it is your stepping stone to shaping the future of our country.”',
+      progEyebrow: 'Academic Ecosystem',
+      progTitle: 'The Four-Pillar Curriculum',
+      progLead: 'Instead of treating school exams, government jobs, computers, and English as separate coaching tracks, Siksha Academy integrates all four into one disciplined student journey.',
+      progApply: 'Apply for Batch Samarth',
+      batchEyebrow: 'Flagship Cohort · 2026–28 Session',
+      batchTitle: 'Batch Samarth — 11th & 12th B.S.E.B. Arts',
+      batchDesc: 'A structured two-year foundation beginning Monday, August 24, 2026 at 06:00 PM IST. Includes daily live classes, OMR drills, handwritten notes, weekend skill labs, and Sunday full-length mock tests.',
+      batchCta: 'Register Interest →',
+      p1Title: 'BSEB Arts Mastery (11th & 12th)',
+      p1Desc: 'Deep conceptual mastery aligned with the Bihar School Examination Board, reinforced with chapter summaries, handwritten notes, previous year papers, and MCQ objective banks.',
+      p2Title: 'Govt. Exam Foundation',
+      p2Desc: 'Early preparation for SSC, Railway, Police, and BPSC examinations integrated directly alongside Class 11 & 12 studies—including Bihar Special GK and zero-formula math drills.',
+      p3Title: 'Practical Computer Lab',
+      p3Desc: 'Hands-on workplace computing designed to make every Humanities student digitally fluent, office-ready, and confident using modern productivity and AI tools.',
+      p4Title: 'Spoken English & Life Skills',
+      p4Desc: 'Structured communication coaching helping students move past stage hesitation toward articulate speaking, strong interview presence, and disciplined time management.',
+      mentorsEyebrow: 'Faculty & AI-Assisted Study Guides',
+      mentorsTitle: '24/7 academic revision alongside live teaching',
+      mentorsLead: 'Every live faculty lecture is reinforced by dedicated AI-assisted study guides structured around the 2026–28 BSEB Arts curriculum for doubt revision and objective drills.',
+      classEyebrow: 'Virtual Learning Hub',
+      classTitle: 'Live Classroom Hall',
+      classLead: 'Our daily interactive timetable blends Humanities lectures, government exam practice, computer lab modules, and spoken English—all conducted live via Google Meet with disciplined classroom protocol.',
+      classJoinBtn: 'Enter Live Classroom',
+      vaultEyebrow: 'Curated E-Library Index',
+      vaultTitle: 'Study Vault & Resource Hub',
+      vaultLead: 'Search the complete 4-pillar resource catalog and copy standard file naming codes used across the authorized Google Drive folders.',
+      invEyebrow: 'Community & Philanthropy',
+      invTitle: 'Join the mission to elevate every Arts scholar.',
+      invLead: 'As a non-profit educational initiative serving students in Purnia and Bihar, Siksha Foundation grows through generous supporters, committed volunteer mentors, and institutional partners.',
+      contactEyebrow: 'Admissions & Outreach Desk',
+      contactTitle: 'Connect with Siksha Foundation',
+      contactLead: 'Whether you are a student seeking admission, a parent with questions about Batch Samarth, a volunteer educator, or a donor wishing to sponsor a scholar, we welcome your message.'
+    },
+    hi: {
+      annLabel: 'प्रवेश 2026–28',
+      annText: 'बैच समर्थ (BSEB कक्षा 11वीं व 12वीं कला) सोमवार, 24 अगस्त 2026 शाम 6:00 बजे से प्रारंभ।',
+      annCta: 'छात्रवृत्ति आवेदन →',
+      brandSub: 'शिक्षा एकेडमी · पूर्णिया, बिहार',
+      navAbout: 'परिचय',
+      navPrograms: 'पाठ्यक्रम',
+      navClassroom: 'लाइव कक्षा',
+      navVault: 'स्टडी वॉल्ट',
+      navInvolved: 'सहयोग करें',
+      navContact: 'संपर्क',
+      navDonate: 'समर्थन करें',
+      heroEyebrow: 'शिक्षा फ़ाउंडेशन · पूर्णिया, बिहार',
+      heroTitle: 'कला: नेतृत्व, शासन और जनसेवा की आधारशिला।',
+      heroMotto: 'कला से सफलता तक — पढ़ाई भी, हुनर भी, सरकारी नौकरी भी।',
+      heroSubtitle: 'पूर्णिया और बिहार के BSEB कक्षा 11वीं व 12वीं के विद्यार्थियों को मानविकी शिक्षा, प्रतियोगी परीक्षाओं की नींव, व्यावहारिक कंप्यूटर ज्ञान और स्पोकन इंग्लिश से सशक्त बनाने वाला गैर-लाभकारी शैक्षणिक अभियान।',
+      heroCtaPrimary: 'बैच समर्थ देखें',
+      heroCtaSecondary: 'विद्यार्थी सहयोग करें',
+      heroWatchIntro: 'परिचय वीडियो देखें ↗',
+      fact1: 'एकीकृत शिक्षण स्तंभ',
+      fact2: 'बैच समर्थ शैक्षणिक सत्र',
+      fact3Val: '7 दिन',
+      fact3: 'नियमित साप्ताहिक कक्षाएँ व टेस्ट',
+      fact4: 'गैर-लाभकारी शैक्षणिक उद्देश्य',
+      aboutEyebrow: 'हमारा उद्देश्य और पहचान',
+      aboutTitle: 'बिहार में कला संकाय की गरिमा और नेतृत्व क्षमता को पुनर्स्थापित करना।',
+      aboutLead: 'शिक्षा फ़ाउंडेशन एक सामुदायिक गैर-लाभकारी शैक्षणिक पहल है, जो अपनी शैक्षणिक इकाई शिक्षा एकेडमी के माध्यम से पूर्णिया और बिहार के विद्यार्थियों को गुणवत्तापूर्ण और अनुशासित शिक्षा प्रदान करती है।',
+      c1Title: 'नागरिक नेतृत्व के लिए मानविकी',
+      c1Text: 'इतिहास, राजनीति विज्ञान, भूगोल और अर्थशास्त्र की ऐसी विश्लेषणात्मक समझ जो UPSC, BPSC और जननीति निर्माण की मजबूत नींव रखे।',
+      c2Title: 'अनुशासित डिजिटल पहुँच',
+      c2Text: 'लाइव इंटरएक्टिव कक्षाएँ, OMR ड्रिल, सुव्यवस्थित Google Drive स्टडी वॉल्ट और साप्ताहिक पूर्ण-लंबाई मॉक टेस्ट का समन्वय।',
+      c3Title: 'व्यावहारिक कौशल और रोजगार',
+      c3Text: 'बोर्ड परीक्षा के साथ ADCA, Tally Prime, Google Workspace, AI टूल्स और आत्मविश्वासपूर्ण स्पोकन इंग्लिश का प्रशिक्षण।',
+      gov1Label: 'संरचना',
+      gov1Title: 'फ़ाउंडेशन एवं एकेडमी',
+      gov1Text: 'शिक्षा एकेडमी, शिक्षा फ़ाउंडेशन की शैक्षणिक एवं वर्चुअल लर्निंग इकाई के रूप में कक्षा 11वीं–12वीं के विद्यार्थियों को सेवा प्रदान करती है।',
+      gov2Label: 'पाठ्यक्रम संरेखण',
+      gov2Title: 'बिहार बोर्ड एवं राष्ट्रीय मानक',
+      gov2Text: 'BSEB कला पाठ्यक्रम के साथ SSC, Railway, Police और BPSC परीक्षाओं की बुनियादी तैयारी से सीधा जुड़ाव।',
+      gov3Label: 'पारदर्शिता',
+      gov3Title: 'सार्वजनिक जवाबदेही',
+      gov3Text: 'वार्षिक शैक्षणिक परिणाम, छात्रवृत्ति विवरण और आधिकारिक पंजीकरण जानकारियाँ अभिभावकों व सहयोगियों के अनुरोध पर उपलब्ध कराई जाती हैं।',
+      founderEyebrow: 'संस्थापक की कलम से',
+      founderTitle: 'संस्थापक का संदेश',
+      founderQuote: '“कला संकाय को गर्व और स्पष्ट उद्देश्य के साथ अपनाएँ। यह केवल एक विषय नहीं, बल्कि हमारे देश के भविष्य को संवारने की आपकी पहली सीढ़ी है।”',
+      progEyebrow: 'शैक्षणिक प्रणाली',
+      progTitle: 'चार-स्तंभ पाठ्यक्रम',
+      progLead: 'बोर्ड परीक्षा, सरकारी नौकरी, कंप्यूटर और इंग्लिश को अलग-अलग कोचिंग के बजाय एक ही अनुशासित छात्र यात्रा में जोड़ा गया है।',
+      progApply: 'बैच समर्थ में आवेदन करें',
+      batchEyebrow: 'प्रमुख बैच · सत्र 2026–28',
+      batchTitle: 'बैच समर्थ — 11वीं व 12वीं B.S.E.B. कला',
+      batchDesc: 'सोमवार, 24 अगस्त 2026 शाम 6:00 बजे से प्रारंभ होने वाला दो वर्षीय कार्यक्रम: दैनिक लाइव कक्षाएँ, OMR अभ्यास, हस्तलिखित नोट्स और रविवार मॉक टेस्ट।',
+      batchCta: 'आवेदन दर्ज करें →',
+      p1Title: 'BSEB कला महारत (11वीं व 12वीं)',
+      p1Desc: 'बिहार बोर्ड के अनुरूप गहन समझ, अध्याय सारांश, हस्तलिखित नोट्स, पिछले वर्षों के प्रश्नपत्र और वस्तुनिष्ठ प्रश्न बैंक।',
+      p2Title: 'सरकारी परीक्षा फ़ाउंडेशन',
+      p2Desc: 'SSC, रेलवे, पुलिस और BPSC परीक्षाओं के लिए प्रारंभिक तैयारी, बिहार विशेष GK और त्वरित गणित अभ्यास।',
+      p3Title: 'प्रैक्टिकल कंप्यूटर लैब',
+      p3Desc: 'आधुनिक कार्यस्थल के लिए Google Workspace, MS Office, ADCA, Tally Prime और AI प्रॉम्प्ट कौशल का व्यावहारिक ज्ञान।',
+      p4Title: 'स्पोकन इंग्लिश व जीवन कौशल',
+      p4Desc: 'मंच का भय दूर कर आत्मविश्वासपूर्ण बोलने, साक्षात्कार तैयारी, रिज्यूमे लेखन और समय प्रबंधन का प्रशिक्षण।',
+      mentorsEyebrow: 'शिक्षक एवं AI अध्ययन मार्गदर्शक',
+      mentorsTitle: 'लाइव शिक्षण के साथ 24/7 रिवीज़न सहयोग',
+      mentorsLead: 'हर लाइव कक्षा के साथ BSEB कला 2026–28 पाठ्यक्रम पर आधारित AI अध्ययन मार्गदर्शक दोहराव और अभ्यास में सहायता करते हैं।',
+      classEyebrow: 'वर्चुअल लर्निंग हब',
+      classTitle: 'लाइव क्लासरूम हॉल',
+      classLead: 'दैनिक लाइव कक्षाएँ जो कला विषय, सरकारी परीक्षा अभ्यास, कंप्यूटर लैब और स्पोकन इंग्लिश को Google Meet पर एक निश्चित समय-सारिणी में जोड़ती हैं।',
+      classJoinBtn: 'लाइव कक्षा में प्रवेश करें',
+      vaultEyebrow: 'डिजिटल ई-लाइब्रेरी सूची',
+      vaultTitle: 'स्टडी वॉल्ट और रिसोर्स हब',
+      vaultLead: 'चारों स्तंभों के संसाधनों को खोजें और Google Drive फ़ोल्डर के मानक फ़ाइल कोड कॉपी करें।',
+      invEyebrow: 'समुदाय और सहयोग',
+      invTitle: 'हर विद्यार्थी को आगे बढ़ाने के अभियान से जुड़ें।',
+      invLead: 'पूर्णिया और बिहार में एक गैर-लाभकारी शैक्षणिक पहल के रूप में, शिक्षा फ़ाउंडेशन सहयोगियों, स्वयंसेवी मेंटर्स और साझेदार संस्थानों के साथ आगे बढ़ता है।',
+      contactEyebrow: 'प्रवेश एवं संपर्क डेस्क',
+      contactTitle: 'शिक्षा फ़ाउंडेशन से संपर्क करें',
+      contactLead: 'चाहे आप प्रवेश लेने वाले विद्यार्थी हों, अभिभावक हों, स्वयंसेवी शिक्षक हों या किसी विद्यार्थी को सहयोग देना चाहते हों—हम आपका स्वागत करते हैं।'
+    }
+  };
+
+  /* ---------- Pillar Syllabus Modal Content ---------- */
+  const PILLARS = {
+    arts: {
+      eyebrow: 'Pillar 01 · Folder Color: Terracotta / Orange',
+      title: 'BSEB Arts Mastery (Class 11th & 12th)',
+      desc: 'Comprehensive board preparation combining conceptual Humanities lectures with disciplined objective and subjective practice.',
+      items: [
+        ['Core Humanities', 'History, Political Science, Geography, Economics, Psychology, Sociology'],
+        ['Compulsory Languages', 'Hindi (100 Marks) & English (100 Marks)'],
+        ['Study Resources', 'Handwritten Class Notes & Topic-wise Chapter Summaries'],
+        ['Exam Readiness', 'BSEB Previous Year Papers, Model Test Papers & MCQ Objective Banks']
+      ],
+      schedule: 'Live Mon–Thu · 06:00 PM – 06:45 PM IST + Sunday 10:00 AM Mock Test'
+    },
+    govt: {
+      eyebrow: 'Pillar 02 · Folder Color: Civic Emerald / Green',
+      title: 'Govt. Exam Foundation (SSC, Railway, Police, BPSC Base)',
+      desc: 'Builds an early competitive edge alongside intermediate studies so students graduate Class 12 ready for national and state examinations.',
+      items: [
+        ['General Studies (GS)', 'Indian History (Ancient, Medieval, Modern), Polity & Constitution, Geography & Economy'],
+        ['Bihar GK Special', 'State-specific History, Geography, Economy & Administrative Polity'],
+        ['Quantitative Aptitude', 'Zero-Formula Math Tricks & Speed Math Calculations'],
+        ['Assessment Resources', 'Monthly Current Affairs Digests, Solved PYQs & Mock Test Series']
+      ],
+      schedule: 'Live Mon–Thu · 06:45 PM – 07:15 PM IST + Fri–Sat Speed Math'
+    },
+    computer: {
+      eyebrow: 'Pillar 03 · Folder Color: Academic Slate / Blue',
+      title: 'Practical Computer Lab',
+      desc: 'Transforms theoretical knowledge into practical office, accounting, and modern AI productivity skills demanded in today’s workplace.',
+      items: [
+        ['Office Productivity', 'Google Workspace (Docs, Sheets, Slides, Forms, Drive) & Microsoft Office Suite'],
+        ['Specialized Diplomas', 'ADCA (Advanced Diploma in Computer Applications) Course Modules'],
+        ['Accounting Skills', 'Tally Prime (Practical Accounting with GST)'],
+        ['Modern AI & Design', 'Introduction to AI Tools (Prompts, Image Generation) & Basic Graphic Design']
+      ],
+      schedule: 'Live Fri–Sat · 06:45 PM – 07:05 PM IST'
+    },
+    english: {
+      eyebrow: 'Pillar 04 · Folder Color: Muted Plum / Purple',
+      title: 'Spoken English & Life Skills',
+      desc: 'Develops clear articulation, poise, and practical workplace readiness so Bihar’s Humanities scholars speak with confidence anywhere.',
+      items: [
+        ['Spoken Communication', 'Grammar, Daily Vocabulary, Pronunciation & Conversation Scripts'],
+        ['Public Speaking', 'Presentation Skills & JAM (Just A Minute) Speaking Topics'],
+        ['Confidence & Growth', 'Personality Development & Stage Fear Removal Techniques'],
+        ['Career Readiness', 'Interview Preparation, Resume Writing & Time Management']
+      ],
+      schedule: 'Live Fri–Sat · 07:05 PM – 07:15 PM IST'
+    }
+  };
+
+  /* ---------- Curated Study Vault Resource Index ---------- */
+  const VAULT_ITEMS = [
+    { title: 'History — Core Notes & Timeline (1857 to Modern India)', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Handwritten PDF', code: '2026-08-24_History_1857-Revolt_Notes' },
+    { title: 'Political Science — Indian Constitution & Civics', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Chapter Summary', code: '2026-08-25_PolSci_Constitution_Notes' },
+    { title: 'Geography — Physical & Indian Geography Atlas Guide', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Handwritten PDF', code: '2026-08-26_Geography_India-Physical_Notes' },
+    { title: 'Economics, Psychology & Sociology Unit Summaries', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Revision Bank', code: '2026-08-27_Arts_Core-Electives_Summary' },
+    { title: 'Hindi (100 Marks) & English (100 Marks) Compulsory Set', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'PYQ + MCQ Bank', code: '2026-08-28_Languages_BSEB-200M_Bank' },
+    { title: 'Indian History, Polity & Economy (GS Foundation)', pillar: 'govt', pillarLabel: 'Govt. Exams', format: 'Topic GS Notes', code: '2026-08-24_GS_Polity-History_Notes' },
+    { title: 'Bihar Special GK — History, Geography & Polity', pillar: 'govt', pillarLabel: 'Govt. Exams', format: 'State Special PDF', code: '2026-08-25_BiharGK_Complete_Digest' },
+    { title: 'Quantitative Aptitude — Zero-Formula Speed Math Sheets', pillar: 'govt', pillarLabel: 'Govt. Exams', format: 'Worksheet Pack', code: '2026-08-28_Math_ZeroFormula_Drills' },
+    { title: 'SSC / Railway / Police / BPSC Monthly Current Affairs', pillar: 'govt', pillarLabel: 'Govt. Exams', format: 'Monthly Digest', code: '2026-08-31_CA_Monthly-Digest_Notes' },
+    { title: 'Google Workspace & Microsoft Office Lab Manuals', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Assignment Sheet', code: '2026-08-28_Comp_Workspace-Office_Lab' },
+    { title: 'ADCA Complete Module Guide & Practical Projects', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Course Module', code: '2026-08-29_ADCA_Module-01_Guide' },
+    { title: 'Tally Prime — Practical Accounting with GST', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Project Guide', code: '2026-08-29_TallyPrime_GST_Manual' },
+    { title: 'AI Tools, Prompt Literacy & Basic Graphic Design', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Shortcut Sheet', code: '2026-08-29_AI-Design_Basics_Notes' },
+    { title: 'Spoken English — Grammar, Vocabulary & Pronunciation', pillar: 'english', pillarLabel: 'Spoken English', format: 'Practice Sheet', code: '2026-08-28_English_Daily-Vocab_List' },
+    { title: 'Public Speaking & JAM (Just A Minute) Topic Bank', pillar: 'english', pillarLabel: 'Spoken English', format: 'Speaking Scripts', code: '2026-08-29_English_JAM-Topics_Guide' },
+    { title: 'Interview Prep, Resume Writing & Time Management', pillar: 'english', pillarLabel: 'Spoken English', format: 'Workshop Notes', code: '2026-08-29_LifeSkills_Resume-Prep_Notes' }
+  ];
+
+  /* ---------- Utilities ---------- */
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = $('#toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2800);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[m]);
+  }
+
+  /* ---------- Sticky Header & Scroll Spy ---------- */
+  const header = $('#site-header');
+  const navLinks = $$('.nav__link');
+  const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 18);
+    const pos = window.scrollY + 140;
+    let activeId = '';
+    for (const sec of sections) {
+      if (sec.offsetTop <= pos) activeId = sec.id;
+    }
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile Navigation Drawer ---------- */
+  const menuToggle = $('#menu-toggle');
+  const mobileDrawer = $('#mobile-drawer');
+
+  function closeDrawer() {
+    if (!mobileDrawer || !menuToggle) return;
+    mobileDrawer.classList.remove('is-open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('is-open');
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    $$('a, button', mobileDrawer).forEach((el) => el.addEventListener('click', closeDrawer));
+  }
+
+  /* ---------- Bilingual EN / HI Toggle ---------- */
+  function setLanguage(lang) {
+    const dict = I18N[lang] || I18N.en;
+    $$('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.documentElement.lang = lang;
+    $$('.lang-toggle__btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.lang === lang);
+    });
+    // Keep founder's letter in sync
+    switchFounderLetter(lang);
+    showToast(lang === 'hi' ? 'भाषा हिन्दी में बदली गई' : 'Language switched to English');
+  }
+
+  $$('.lang-toggle__btn').forEach((btn) => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  /* ---------- Founder's Letter Language Switch ---------- */
+  const toggleLetterBtn = $('#toggle-letter-lang');
+  const letterEn = $('#founder-letter-en');
+  const letterHi = $('#founder-letter-hi');
+
+  function switchFounderLetter(lang) {
+    if (!letterEn || !letterHi || !toggleLetterBtn) return;
+    const isHi = lang === 'hi';
+    letterEn.hidden = isHi;
+    letterHi.hidden = !isHi;
+    toggleLetterBtn.dataset.letterLang = isHi ? 'hi' : 'en';
+    toggleLetterBtn.textContent = isHi ? 'Read in English' : 'हिन्दी में पढ़ें';
+  }
+
+  if (toggleLetterBtn) {
+    toggleLetterBtn.addEventListener('click', () => {
+      const next = toggleLetterBtn.dataset.letterLang === 'en' ? 'hi' : 'en';
+      switchFounderLetter(next);
+    });
+  }
+
+  /* ---------- Scroll Reveal Observer ---------- */
+  const reveals = $$('.reveal');
+  function revealPassed() {
+    const cutoff = window.innerHeight * 1.15;
+    reveals.forEach((el) => {
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= cutoff) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    reveals.forEach((el) => io.observe(el));
+    window.addEventListener('scroll', revealPassed, { passive: true });
+    revealPassed();
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ---------- Live IST Schedule Monitor ---------- */
+  const istClockEl = $('#ist-clock');
+  const nextClassEl = $('#next-class-text');
+  const statusLabelEl = $('#session-status-label');
+
+  function updateISTClock() {
+    if (!istClockEl || !nextClassEl) return;
+    const now = new Date();
+    const istDateStr = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+    const ist = new Date(istDateStr);
+    const day = ist.getDay(); // 0 = Sun
+    const mins = ist.getHours() * 60 + ist.getMinutes();
+
+    istClockEl.textContent = ist.toLocaleTimeString('en-IN', {
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+    }).toUpperCase() + ' IST';
+
+    if (day >= 1 && day <= 6 && mins >= 18 * 60 && mins < 19 * 60 + 15) {
+      statusLabelEl.textContent = 'LIVE SESSION WINDOW';
+      if (day <= 4) {
+        nextClassEl.textContent = mins < 18 * 60 + 45
+          ? 'In session: BSEB Arts Core Lecture (ends 06:45 PM IST)'
+          : mins < 19 * 60 + 5
+          ? 'In session: Govt. Exam GK Special (ends 07:05 PM IST)'
+          : 'In session: Live OMR Drill Session (ends 07:15 PM IST)';
+      } else {
+        nextClassEl.textContent = mins < 18 * 60 + 45
+          ? 'In session: Speed Math Calculations (ends 06:45 PM IST)'
+          : mins < 19 * 60 + 5
+          ? 'In session: Virtual Computer Lab (ends 07:05 PM IST)'
+          : 'In session: Spoken English Practice (ends 07:15 PM IST)';
+      }
+    } else if (day === 0 && mins >= 10 * 60 && mins < 12 * 60) {
+      statusLabelEl.textContent = 'ASSESSMENT WINDOW';
+      nextClassEl.textContent = 'Sunday Full-Length Mock Test underway (started 10:00 AM IST sharp).';
+    } else {
+      statusLabelEl.textContent = 'IST SCHEDULE MONITOR';
+      if (day === 0 && mins < 10 * 60) {
+        nextClassEl.textContent = 'Next session: Today at 10:00 AM IST — Full-Length Mock Test.';
+      } else if (day === 0) {
+        nextClassEl.textContent = 'Next session: Monday at 06:00 PM IST — BSEB Arts Core Lecture.';
+      } else if (mins < 18 * 60) {
+        nextClassEl.textContent = day <= 4
+          ? 'Next session: Today at 06:00 PM IST — BSEB Arts & Govt. Prep Core.'
+          : 'Next session: Today at 06:00 PM IST — Speed Math & Skill Enhancement.';
+      } else if (day === 6) {
+        nextClassEl.textContent = 'Next session: Sunday at 10:00 AM IST — Full-Length Mock Test.';
+      } else {
+        nextClassEl.textContent = day < 4
+          ? 'Next session: Tomorrow at 06:00 PM IST — BSEB Arts & Govt. Prep Core.'
+          : 'Next session: Tomorrow at 06:00 PM IST — Speed Math & Skill Enhancement.';
+      }
+    }
+  }
+  updateISTClock();
+  setInterval(updateISTClock, 1000);
+
+  /* ---------- Timetable Tabs ---------- */
+  $$('[data-schedule-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.scheduleTab;
+      $$('[data-schedule-tab]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      $$('[data-schedule-group]').forEach((card) => {
+        const show = target === 'all' || card.dataset.scheduleGroup === target;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
+  /* ---------- Study Vault Search & Filter ---------- */
+  let activeVaultFilter = 'all';
+  const vaultTbody = $('#vault-tbody');
+  const vaultSearch = $('#vault-search');
+  const vaultEmpty = $('#vault-empty');
+
+  function pillarTagClass(p) {
+    if (p === 'arts') return 'pillar-tag pillar-tag--arts';
+    if (p === 'govt') return 'pillar-tag pillar-tag--govt';
+    if (p === 'computer') return 'pillar-tag pillar-tag--comp';
+    return 'pillar-tag pillar-tag--eng';
+  }
+
+  function renderVault() {
+    if (!vaultTbody) return;
+    const q = (vaultSearch ? vaultSearch.value : '').trim().toLowerCase();
+    const filtered = VAULT_ITEMS.filter((item) => {
+      const matchPillar = activeVaultFilter === 'all' || item.pillar === activeVaultFilter;
+      const matchQuery = !q
+        || item.title.toLowerCase().includes(q)
+        || item.pillarLabel.toLowerCase().includes(q)
+        || item.format.toLowerCase().includes(q)
+        || item.code.toLowerCase().includes(q);
+      return matchPillar && matchQuery;
+    });
+
+    vaultEmpty.hidden = filtered.length > 0;
+    vaultTbody.innerHTML = filtered.map((item) => `
+      <tr>
+        <td><strong>${escapeHtml(item.title)}</strong></td>
+        <td><span class="${pillarTagClass(item.pillar)}" style="margin:0;">${escapeHtml(item.pillarLabel)}</span></td>
+        <td>${escapeHtml(item.format)}</td>
+        <td><code class="code-pill">${escapeHtml(item.code)}</code></td>
+        <td style="text-align:right;">
+          <button type="button" class="copy-btn" data-copy-code="${escapeHtml(item.code)}">Copy Code</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  if (vaultSearch) {
+    vaultSearch.addEventListener('input', renderVault);
+  }
+
+  $$('[data-vault-filter]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      activeVaultFilter = chip.dataset.vaultFilter;
+      $$('[data-vault-filter]').forEach((c) => c.classList.toggle('is-active', c === chip));
+      renderVault();
+    });
+  });
+
+  // Cross-links from Pillar cards to Vault filter
+  $$('[data-filter-vault]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const f = link.dataset.filterVault;
+      activeVaultFilter = f;
+      $$('[data-vault-filter]').forEach((c) => c.classList.toggle('is-active', c.dataset.vaultFilter === f));
+      renderVault();
+    });
+  });
+
+  // Delegate Copy Code buttons
+  if (vaultTbody) {
+    vaultTbody.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy-code]');
+      if (!btn) return;
+      const code = btn.dataset.copyCode;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast(`Copied: ${code}`);
+      } catch {
+        showToast(`File code: ${code}`);
+      }
+    });
+  }
+  renderVault();
+
+  /* ---------- Modals Helper ---------- */
+  function openModal(id) {
+    const backdrop = document.getElementById(id);
+    if (!backdrop) return;
+    backdrop.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    const backdrop = document.getElementById(id);
+    if (!backdrop) return;
+    backdrop.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  $$('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+
+  $$('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal(backdrop.id);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      $$('.modal-backdrop.is-open').forEach((b) => closeModal(b.id));
+      closeDrawer();
+    }
+  });
+
+  /* ---------- Pillar Syllabus Modal ---------- */
+  $$('[data-open-pillar]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.openPillar;
+      const data = PILLARS[key];
+      if (!data) return;
+      $('#pillar-modal-eyebrow').textContent = data.eyebrow;
+      $('#pillar-modal-title').textContent = data.title;
+      $('#pillar-modal-body').innerHTML = `
+        <p style="margin:0; font-size:0.95rem; color:var(--ink-secondary); line-height:1.68;">${escapeHtml(data.desc)}</p>
+        <ul class="syllabus-list">
+          ${data.items.map(([k, v]) => `<li><strong>${escapeHtml(k)}</strong><span style="text-align:right; max-width:58%;">${escapeHtml(v)}</span></li>`).join('')}
+        </ul>
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin:0 0 22px;"><strong>Schedule:</strong> ${escapeHtml(data.schedule)}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button type="button" class="btn btn--primary" id="modal-apply-pillar">Apply for Batch Samarth</button>
+          <a href="#vault" class="btn btn--outline" id="modal-vault-pillar">View Study Vault Index</a>
+        </div>
+      `;
+      $('#modal-apply-pillar').addEventListener('click', () => {
+        closeModal('pillar-modal-backdrop');
+        jumpToInquiry('Student Admission — Batch Samarth');
+      });
+      $('#modal-vault-pillar').addEventListener('click', () => {
+        activeVaultFilter = key;
+        $$('[data-vault-filter]').forEach((c) => c.classList.toggle('is-active', c.dataset.vaultFilter === key));
+        renderVault();
+        closeModal('pillar-modal-backdrop');
+      });
+      openModal('pillar-modal-backdrop');
+    });
+  });
+
+  /* ---------- Live Classroom Join Modal ---------- */
+  const openJoinBtn = $('#open-join-modal');
+  const openChecklistBtn = $('#open-checklist-btn');
+  const checks = $$('.join-check');
+  const checklistStatus = $('#checklist-status');
+  const confirmJoinBtn = $('#confirm-join-btn');
+  const linkNotice = $('#classroom-link-notice');
+  const reqAccessBtn = $('#classroom-request-access');
+
+  function openClassroomModal() {
+    linkNotice.hidden = true;
+    openModal('classroom-modal-backdrop');
+  }
+
+  if (openJoinBtn) openJoinBtn.addEventListener('click', openClassroomModal);
+  if (openChecklistBtn) openChecklistBtn.addEventListener('click', openClassroomModal);
+
+  checks.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const done = checks.filter((c) => c.checked).length;
+      checklistStatus.textContent = `${done} of 5 protocols confirmed`;
+      confirmJoinBtn.disabled = done < 5;
+    });
+  });
+
+  if (confirmJoinBtn) {
+    confirmJoinBtn.addEventListener('click', () => {
+      linkNotice.hidden = false;
+      showToast('Classroom protocol confirmed.');
+    });
+  }
+
+  if (reqAccessBtn) {
+    reqAccessBtn.addEventListener('click', () => {
+      closeModal('classroom-modal-backdrop');
+      jumpToInquiry('Student Admission — Batch Samarth');
+    });
+  }
+
+  /* ---------- Inquiry Form & Deep-Link Triggers ---------- */
+  const inquiryForm = $('#inquiry-form');
+  const inquiryType = $('#inq-type');
+  const inquiryReceipt = $('#inquiry-receipt');
+  const receiptTitle = $('#receipt-title');
+  const receiptBody = $('#receipt-body');
+  const copyReceiptBtn = $('#copy-receipt-btn');
+  const newInquiryBtn = $('#new-inquiry-btn');
+  let latestSummaryText = '';
+
+  function jumpToInquiry(category) {
+    if (inquiryType && category) {
+      const optionExists = Array.from(inquiryType.options).some((o) => o.value === category);
+      if (optionExists) inquiryType.value = category;
+    }
+    const contactSec = $('#contact');
+    if (contactSec) {
+      contactSec.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => $('#inq-name')?.focus(), 550);
+    }
+  }
+
+  $$('[data-open-inquiry]').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToInquiry(btn.dataset.openInquiry));
+  });
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('#inq-name').value.trim();
+      const contact = $('#inq-phone').value.trim();
+      const type = $('#inq-type').value;
+      const city = $('#inq-city').value.trim() || 'Not specified';
+      const message = $('#inq-message').value.trim();
+
+      if (!name || !contact || !message) {
+        showToast('Please complete name, contact, and message fields.');
+        return;
+      }
+
+      const ref = `SKF-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      latestSummaryText = [
+        `Siksha Foundation Inquiry Reference: ${ref}`,
+        `Category: ${type}`,
+        `Name: ${name}`,
+        `Contact: ${contact}`,
+        `District/City: ${city}`,
+        `Message: ${message}`
+      ].join('\n');
+
+      receiptTitle.textContent = `Reference Slip Ready — ${ref}`;
+      receiptBody.textContent = `${name} (${type}) — your formatted summary is ready to copy or print. Save this slip when contacting the Siksha Foundation admissions desk.`;
+      inquiryReceipt.hidden = false;
+      inquiryForm.hidden = true;
+      showToast(`Generated reference ${ref}`);
+    });
+  }
+
+  if (copyReceiptBtn) {
+    copyReceiptBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(latestSummaryText);
+        showToast('Inquiry summary copied to clipboard.');
+      } catch {
+        showToast('Please select and print the reference slip.');
+      }
+    });
+  }
+
+  if (newInquiryBtn) {
+    newInquiryBtn.addEventListener('click', () => {
+      inquiryForm.reset();
+      inquiryReceipt.hidden = true;
+      inquiryForm.hidden = false;
+    });
+  }
+})();
