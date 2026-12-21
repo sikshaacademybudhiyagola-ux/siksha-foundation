@@ -8,9 +8,9 @@
   /* ---------- Bilingual UI Dictionary (EN / HI) ---------- */
   const I18N = {
     en: {
-      annLabel: 'Admissions 2026–28',
-      annText: 'Batch Samarth (BSEB Class 11th & 12th Arts) begins Monday, August 24, 2026 at 6:00 PM IST.',
-      annCta: 'Apply for Scholarship →',
+      annLabel: 'Launching 25 Dec 2026',
+      annText: "Siksha AcadE's – Digital Skills Batch (60-Day Live Online · 7:00–8:30 PM IST daily).",
+      annCta: 'View Launch Blueprint →',
       brandSub: 'Siksha Academy · Banmankhi, Purnia',
       navAbout: 'About',
       navPrograms: 'Programs',
@@ -86,9 +86,9 @@
       contactLead: 'Whether you are a student seeking admission, a parent with questions about Batch Samarth, a volunteer educator, or a donor wishing to sponsor a scholar, we welcome your message.'
     },
     hi: {
-      annLabel: 'प्रवेश 2026–28',
-      annText: 'बैच समर्थ (BSEB कक्षा 11वीं व 12वीं कला) सोमवार, 24 अगस्त 2026 शाम 6:00 बजे से प्रारंभ।',
-      annCta: 'छात्रवृत्ति आवेदन →',
+      annLabel: '25 दिसम्बर 2026 से शुरू',
+      annText: "शिक्षा एकेड्स – डिजिटल स्किल्स बैच (60 दिन लाइव ऑनलाइन · शाम 7:00–8:30 बजे रोज़)।",
+      annCta: 'बैच विवरण देखें →',
       brandSub: 'शिक्षा एकेडमी · बनमनखी, पूर्णिया',
       navAbout: 'परिचय',
       navPrograms: 'पाठ्यक्रम',
@@ -232,6 +232,8 @@
     { title: 'ADCA Complete Module Guide & Practical Projects', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Course Module', code: '2026-08-29_ADCA_Module-01_Guide' },
     { title: 'Tally Prime — Practical Accounting with GST', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Project Guide', code: '2026-08-29_TallyPrime_GST_Manual' },
     { title: 'AI Tools, Prompt Literacy & Basic Graphic Design', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Shortcut Sheet', code: '2026-08-29_AI-Design_Basics_Notes' },
+    { title: 'Digital Skills Batch (Dec 2026) — Welcome Kit & Campus Shell', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Welcome Kit PDF', code: 'SIKSHA_ACADE_CAMPUS_2026' },
+    { title: 'Canva Design, Video Editing & Local Digital Readiness', pillar: 'computer', pillarLabel: 'Computer Lab', format: '60-Day Live Track', code: '2026-12-25_DigitalSkills_Canva-Video_Kit' },
     { title: 'Spoken English — Grammar, Vocabulary & Pronunciation', pillar: 'english', pillarLabel: 'Spoken English', format: 'Practice Sheet', code: '2026-08-28_English_Daily-Vocab_List' },
     { title: 'Public Speaking & JAM (Just A Minute) Topic Bank', pillar: 'english', pillarLabel: 'Spoken English', format: 'Speaking Scripts', code: '2026-08-29_English_JAM-Topics_Guide' },
     { title: 'Interview Prep, Resume Writing & Time Management', pillar: 'english', pillarLabel: 'Spoken English', format: 'Workshop Notes', code: '2026-08-29_LifeSkills_Resume-Prep_Notes' }
@@ -696,6 +698,29 @@
       inquiryForm.reset();
       inquiryReceipt.hidden = true;
       inquiryForm.hidden = false;
+    });
+  }
+
+  /* ---------- Digital Skills Batch: Ready-to-Send WhatsApp Copy ---------- */
+  const copyDsBtn = $('#copy-ds-broadcast');
+  const dsBroadcastText = [
+    "Siksha AcadE's – 60-Day Digital Skills Batch (25 Dec से शुरू)",
+    'शाम 7:00 – 8:30 PM | बिल्कुल आसान देसी भाषा + 100% प्रैक्टिकल',
+    '✅ Computer, Typing, Google Workspace & AI Tools',
+    '✅ Canva Design, Video Editing & Local Digital Readiness',
+    'Digital Partner: Wizard Tech Computers (Banmankhi Hub)',
+    'WhatsApp: +91 91999 30139',
+    'Portal: https://sikshaacademybudhiyagola-ux.github.io/siksha-foundation/#digital-skills'
+  ].join('\n');
+
+  if (copyDsBtn) {
+    copyDsBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(dsBroadcastText);
+        showToast('WhatsApp broadcast message copied!');
+      } catch {
+        showToast('Copy unavailable — share WhatsApp +91 91999 30139.');
+      }
     });
   }
 })();
