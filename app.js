@@ -779,6 +779,7 @@
     '✅ Canva Design, Video Editing & Local Digital Readiness',
     'Digital Partner: Wizard Tech Computers (Banmankhi Hub)',
     'Contact / WhatsApp: +91 81023 20911',
+    'Google Classroom: https://classroom.google.com/h/tv',
     'Portal: https://sikshaacademybudhiyagola-ux.github.io/siksha-foundation/#digital-skills'
   ].join('\n');
 
