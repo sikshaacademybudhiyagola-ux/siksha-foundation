@@ -625,7 +625,7 @@
         : `Enter the Google Meet code or link shared in your WhatsApp group for ${cfg.label}.`;
     }
     if (meetWhatsappLink) {
-      meetWhatsappLink.href = `https://wa.me/919199930139?text=${encodeURIComponent(cfg.whatsappText)}`;
+      meetWhatsappLink.href = `https://wa.me/918102320911?text=${encodeURIComponent(cfg.whatsappText)}`;
     }
   }
 
@@ -778,7 +778,7 @@
     '✅ Computer, Typing, Google Workspace & AI Tools',
     '✅ Canva Design, Video Editing & Local Digital Readiness',
     'Digital Partner: Wizard Tech Computers (Banmankhi Hub)',
-    'WhatsApp: +91 91999 30139',
+    'Contact / WhatsApp: +91 81023 20911',
     'Portal: https://sikshaacademybudhiyagola-ux.github.io/siksha-foundation/#digital-skills'
   ].join('\n');
 
@@ -788,7 +788,7 @@
         await navigator.clipboard.writeText(dsBroadcastText);
         showToast('WhatsApp broadcast message copied!');
       } catch {
-        showToast('Copy unavailable — share WhatsApp +91 91999 30139.');
+        showToast('Copy unavailable — share Contact / WhatsApp +91 81023 20911.');
       }
     });
   }
