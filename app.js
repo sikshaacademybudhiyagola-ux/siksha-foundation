@@ -923,4 +923,225 @@
   $$('[data-ai-chip]').forEach((chip) => {
     chip.addEventListener('click', () => appendAiMessage(chip.dataset.aiChip));
   });
+
+  /* ---------- 60-Day Digital Skills Syllabus Explorer ---------- */
+  const DS_WEEKS = [
+    {
+      week: 1,
+      range: 'Day 1–7',
+      title: 'Week 1 (Day 1–7): डिजिटल दुनिया से दोस्ती',
+      motto: 'डर भगाओ, कंप्यूटर और मोबाइल को अपना दोस्त बनाओ।',
+      days: [
+        [1, 'कोर्स का परिचय, गोल सेटिंग और डिजिटल स्किल्स से कमाई के असली उदाहरण।'],
+        [2, 'कंप्यूटर/लैपटॉप के बेसिक पार्ट्स, कीबोर्ड शॉर्टकट्स और सही तरीके से इस्तेमाल।'],
+        [3, 'Hindi और English टाइपिंग की शुरुआत (सही उंगलियों का तरीका + प्रैक्टिस)।'],
+        [4, 'फाइल और फोल्डर मैनेजमेंट (डेटा साफ-सुथरा कैसे रखें, ताकि ढूँढने में टाइम न लगे)।'],
+        [5, 'स्मार्ट Google Search (सही जानकारी, फोटो और डॉक्यूमेंट जल्दी कैसे ढूँढें)।'],
+        [6, 'Gmail सेटअप (प्रोफेशनल ईमेल आईडी, ईमेल लिखना, फोटो/PDF अटैच करना)।'],
+        [7, 'टाइपिंग स्पीड चेक + 1 प्रोफेशनल ईमेल भेजने का टास्क।', 'Weekly Test']
+      ]
+    },
+    {
+      week: 2,
+      range: 'Day 8–14',
+      title: 'Week 2 (Day 8–14): ऑफिस और हिसाब-किताब के टूल्स',
+      motto: 'दुकान, स्कूल या ऑफिस का काम अब चुटकियों में।',
+      days: [
+        [8, 'Google Drive (डॉक्यूमेंट्स को सुरक्षित रखना, लिंक शेयर करना और मोबाइल से सिंक)।'],
+        [9, 'MS Word / Google Docs (पार्ट-1): एप्लिकेशन, नोटिस और लेटर लिखना।'],
+        [10, 'MS Word / Google Docs (पार्ट-2): एक शानदार और साफ Resume / Biodata बनाना।'],
+        [11, 'Google Sheets / Excel (पार्ट-1): टेबल बनाना, हिसाब-किताब लिखना और फॉर्मेटिंग।'],
+        [12, 'Google Sheets / Excel (पार्ट-2): जरूरी फॉर्मूले (SUM, AVERAGE, COUNT, IF)।'],
+        [13, 'Google Forms (ऑनलाइन रजिस्ट्रेशन फॉर्म, सर्वे या अटेंडेंस फॉर्म बनाना)।'],
+        [14, 'एक दुकान का पूरा मासिक खर्च शीट + खुद का रेज़्यूमे सबमिट करना।', 'Mini Project']
+      ]
+    },
+    {
+      week: 3,
+      range: 'Day 15–21',
+      title: 'Week 3 (Day 15–21): Canva से डिज़ाइन का जादू (Part 1)',
+      motto: 'अब किसी डिज़ाइनर को पैसे नहीं, खुद बनाओ तगड़े पोस्टर।',
+      days: [
+        [15, 'डिज़ाइन की समझ (रंग, फॉन्ट और स्पेस का सही मेल) + Canva अकाउंट सेटअप।'],
+        [16, 'त्योहारों और शुभकामनाओं के लिए सोशल मीडिया पोस्ट बनाना।'],
+        [17, 'लोकल बिज़नेस (दुकान, जिम, कोचिंग) के लिए ऑफर पोस्टर और पम्फलेट।'],
+        [18, 'शादी का डिजिटल कार्ड / निमंत्रण पत्र और विज़िटिंग कार्ड डिज़ाइन।'],
+        [19, 'YouTube थंबनेल और बैनर (क्लिक आने वाला डिज़ाइन कैसे बनाएं)।'],
+        [20, 'फोटो का बैकग्राउंड हटाना, क्वालिटी बढ़ाना और Hindi फॉन्ट का सही इस्तेमाल।'],
+        [21, 'एक लोकल कोचिंग सेंटर के लिए 3 पोस्टर + 1 विज़िटिंग कार्ड का पैक।', 'Mini Project']
+      ]
+    },
+    {
+      week: 4,
+      range: 'Day 22–28',
+      title: 'Week 4 (Day 22–28): Canva (Part 2) & प्रेज़ेंटेशन',
+      motto: 'काम को प्रोफेशनल तरीके से दिखाना सीखो।',
+      days: [
+        [22, 'लोगो (Logo) बनाना (किसी नई दुकान या यूट्यूब चैनल के लिए)।'],
+        [23, 'Instagram Carousel (स्लाइड वाले इंफॉर्मेटिव पोस्ट) डिज़ाइन करना।'],
+        [24, 'मेनू कार्ड (रेस्टोरेंट/कैफे के लिए) और प्राइस लिस्ट/रेट कार्ड बनाना।'],
+        [25, 'PowerPoint / Canva Presentation (पढ़ाई या बिज़नेस पिच के लिए स्लाइड्स)।'],
+        [26, 'QR Code बनाना (दुकान के पेमेंट, वेबसाइट या गूगल मैप के लिए) और पोस्टर में लगाना।'],
+        [27, 'PDF एडिटिंग, मर्ज करना, साइज कम करना और प्रिंट-रेडी फाइल निकालना।'],
+        [28, 'हर स्टूडेंट अपने 5 सबसे अच्छे डिज़ाइन क्लास में दिखाएगा।', 'Design Showcase']
+      ]
+    },
+    {
+      week: 5,
+      range: 'Day 29–35',
+      title: 'Week 5 (Day 29–35): मोबाइल वीडियो एडिटिंग (Reels & Shorts)',
+      motto: 'आज का जमाना वीडियो का है — एडिटिंग सीखो और आगे बढ़ो।',
+      days: [
+        [29, 'मोबाइल से अच्छा वीडियो कैसे शूट करें (लाइटिंग, एंगल और साफ आवाज़ के टिप्स)।'],
+        [30, 'VN / CapCut ऐप का परिचय, वीडियो काटना (Trim/Split) और जोड़ना।'],
+        [31, 'बैकग्राउंड म्यूजिक, साउंड इफेक्ट्स और आवाज़ को साफ (Noise Reduce) करना।'],
+        [32, 'वीडियो पर टेक्स्ट, Hindi/English सबटाइटल और ऑटो-कैप्शन लगाना।'],
+        [33, 'ट्रांज़िशन, स्पीड कंट्रोल (Slow-mo/Fast) और प्रोफेशनल कलर फिल्टर।'],
+        [34, 'किसी दुकान या प्रोडक्ट का 30-सेकंड का प्रमोशनल Reel एडिट करना।'],
+        [35, 'हर स्टूडेंट 1 पूरा एडिटेड Reel/Short बनाकर ग्रुप में शेयर करेगा।', 'Video Challenge']
+      ]
+    },
+    {
+      week: 6,
+      range: 'Day 36–42',
+      title: 'Week 6 (Day 36–42): AI टूल्स का स्मार्ट इस्तेमाल',
+      motto: 'जो काम 2 घंटे में होता है, उसे AI से 10 मिनट में करो।',
+      days: [
+        [36, 'AI क्या है और ChatGPT को सही से बोलकर (Prompting) काम कैसे करवाएं।'],
+        [37, 'AI से हिंदी और इंग्लिश में पोस्ट, ईमेल, एप्लिकेशन और वीडियो स्क्रिप्ट लिखना।'],
+        [38, 'AI से पढ़ाई में मदद लेना (मुश्किल टॉपिक को आसान भाषा में समझना, नोट्स बनाना)।'],
+        [39, 'AI से इमेज/आर्ट बनाना (पोस्टर और थंबनेल के लिए यूनिक फोटो)।'],
+        [40, 'AI वॉइस-ओवर और प्रेज़ेंटेशन टूल्स का बेसिक इस्तेमाल।'],
+        [41, 'AI का इस्तेमाल करते समय क्या सावधानी रखें (गलत जानकारी और कॉपी-पेस्ट से बचाव)।'],
+        [42, 'AI की मदद से 1 ब्रांड का नाम, लोगो आइडिया, 5 पोस्ट के कैप्शन और 1 वीडियो स्क्रिप्ट बनाना।', 'AI Task']
+      ]
+    },
+    {
+      week: 7,
+      range: 'Day 43–49',
+      title: 'Week 7 (Day 43–49): ऑनलाइन पहचान और सोशल मीडिया',
+      motto: 'सिर्फ चलाना नहीं, सोशल मीडिया से बिज़नेस बढ़ाना सीखो।',
+      days: [
+        [43, 'Instagram Business और Facebook Page की सही सेटिंग (Bio, Contact, Link)।'],
+        [44, 'YouTube चैनल सेटअप, SEO (सही Title, Description, Tags) और अपलोड का तरीका।'],
+        [45, 'WhatsApp Business (कैटलॉग, ऑटो-रिप्लाई, लेबल और ब्रॉडकास्ट का सही यूज़)।'],
+        [46, 'Google Business Profile (गूगल मैप पर किसी भी दुकान या ऑफिस को लिस्ट करना)।'],
+        [47, 'कंटेंट कैलेंडर बनाना (पूरे हफ्ते क्या और कब पोस्ट करना है)।'],
+        [48, 'ऑनलाइन सेफ्टी (साइबर फ्रॉड, फेक लिंक, OTP स्कैम और अकाउंट हैकिंग से बचाव)।'],
+        [49, 'एक डमी/असली बिज़नेस का पूरा सोशल मीडिया और गूगल मैप सेटअप चेक करना।', 'Review Day']
+      ]
+    },
+    {
+      week: 8,
+      range: 'Day 50–56',
+      title: 'Week 8 (Day 50–56): लोकल कमाई और फ्रीलांसिंग की तैयारी',
+      motto: 'अब सीखे हुए हुनर से पहली कमाई की शुरुआत।',
+      days: [
+        [50, 'अपने गाँव-कस्बे में ग्राहक कैसे ढूँढें (दुकान, कोचिंग, डॉक्टर, स्कूल को क्या बेचें)।'],
+        [51, 'काम की सही कीमत (Pricing) कैसे तय करें (पोस्टर, वीडियो और सोशल मीडिया पैकेज)।'],
+        [52, 'ग्राहक से बात कैसे करें (कॉल पर और आमने-सामने अपनी सर्विस पिच करना)।'],
+        [53, 'ऑनलाइन फ्रीलांसिंग का परिचय (Fiverr, Upwork और LinkedIn प्रोफाइल की बेसिक समझ)।'],
+        [54, 'अपना Digital Portfolio बनाना (Google Drive या Canva पर अपने बेस्ट काम की एक लिंक)।'],
+        [55, 'असली दुकान/कोचिंग का काम लेकर उस पर काम करना।', 'Live Client Project'],
+        [56, 'लाइव प्रोजेक्ट पर फीडबैक और सुधार।']
+      ]
+    },
+    {
+      week: 9,
+      range: 'Day 57–60',
+      title: 'Week 9 (Day 57–60): फाइनल फिनिश और सर्टिफिकेशन',
+      motto: 'आत्मविश्वास के साथ नई शुरुआत।',
+      days: [
+        [57, 'फाइनल लाइव प्रोजेक्ट का प्रेज़ेंटेशन (हर स्टूडेंट 5 मिनट स्टेज/क्लास में अपना काम दिखाएगा)।'],
+        [58, 'इंटरव्यू की तैयारी (आम सवालों के जवाब और खुद का परिचय देना)।'],
+        [59, 'फाइनल प्रैक्टिकल असेसमेंट (Word + Excel + Canva + Video का मिला-जुला टेस्ट)।'],
+        [60, 'सर्टिफिकेट वितरण, बेस्ट स्टूडेंट अवार्ड और आगे का करियर रोडमैप।', 'Graduation Day']
+      ]
+    }
+  ];
+
+  const dsWeekTabs = $('#ds-week-tabs');
+  const dsWeekPanel = $('#ds-week-panel');
+  const dsSearch = $('#ds-syllabus-search');
+  const dsPrintBtn = $('#ds-print-syllabus');
+  let activeDsWeek = 1; // 0 = show all 60 days
+
+  function renderDsTabs() {
+    if (!dsWeekTabs) return;
+    const btns = DS_WEEKS.map((w) => `
+      <button type="button" class="ds-week-tab${activeDsWeek === w.week ? ' is-active' : ''}" role="tab" aria-selected="${activeDsWeek === w.week}" data-ds-week="${w.week}">
+        Week ${w.week} <span style="opacity:0.75;">(${w.range})</span>
+      </button>
+    `).join('');
+    dsWeekTabs.innerHTML = btns + `
+      <button type="button" class="ds-week-tab${activeDsWeek === 0 ? ' is-active' : ''}" role="tab" aria-selected="${activeDsWeek === 0}" data-ds-week="0">All 60 Days</button>
+    `;
+  }
+
+  function renderDsSyllabus() {
+    if (!dsWeekPanel) return;
+    const q = (dsSearch ? dsSearch.value : '').trim().toLowerCase();
+    const weeksToRender = q || activeDsWeek === 0
+      ? DS_WEEKS
+      : DS_WEEKS.filter((w) => w.week === activeDsWeek);
+
+    const html = weeksToRender.map((w) => {
+      const matchedDays = q
+        ? w.days.filter(([num, text, tag]) =>
+            `day ${num}`.includes(q)
+            || text.toLowerCase().includes(q)
+            || (tag && tag.toLowerCase().includes(q))
+            || w.title.toLowerCase().includes(q)
+          )
+        : w.days;
+      if (matchedDays.length === 0) return '';
+      return `
+        <div class="ds-week-card">
+          <div class="ds-week-card__head">
+            <h5>${escapeHtml(w.title)}</h5>
+            <span class="ds-week-card__motto">मोटो: ${escapeHtml(w.motto)}</span>
+          </div>
+          <ul class="ds-day-list">
+            ${matchedDays.map(([num, text, tag]) => `
+              <li class="ds-day-item${tag ? ' ds-day-item--milestone' : ''}">
+                <span class="ds-day-num">Day ${num}</span>
+                <span class="ds-day-text">${escapeHtml(text)}${tag ? ` <span class="ds-day-tag">${escapeHtml(tag)}</span>` : ''}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }).join('');
+
+    dsWeekPanel.innerHTML = html || '<div class="ds-empty">कोई मैचिंग टॉपिक नहीं मिला। दूसरा शब्द खोजें (जैसे Canva, AI, Excel, Reel, Resume)।</div>';
+  }
+
+  if (dsWeekTabs) {
+    dsWeekTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ds-week]');
+      if (!btn) return;
+      activeDsWeek = Number(btn.dataset.dsWeek);
+      if (dsSearch) dsSearch.value = '';
+      renderDsTabs();
+      renderDsSyllabus();
+    });
+  }
+
+  if (dsSearch) {
+    dsSearch.addEventListener('input', renderDsSyllabus);
+  }
+
+  if (dsPrintBtn) {
+    dsPrintBtn.addEventListener('click', () => {
+      activeDsWeek = 0;
+      if (dsSearch) dsSearch.value = '';
+      renderDsTabs();
+      renderDsSyllabus();
+      showToast('Showing all 60 days — ready to print.');
+      setTimeout(() => window.print(), 200);
+    });
+  }
+
+  renderDsTabs();
+  renderDsSyllabus();
 })();
