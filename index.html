@@ -288,9 +288,13 @@
               </div>
             </div>
             <div class="ds-batch__actions">
-              <a href="https://wa.me/919199930139?text=Namaste%2C%20I%20want%20to%20join%20Siksha%20AcadE's%2060-Day%20Digital%20Skills%20Batch%20(Dec%202026)." target="_blank" rel="noopener noreferrer" class="btn ds-btn-gold" id="ds-whatsapp-cta">WhatsApp: +91 91999 30139 ↗</a>
-              <button type="button" class="btn ds-btn-outline" data-open-inquiry="Digital Skills Batch (Dec 2026) — 60-Day Live Online">Register Online</button>
-              <button type="button" class="btn ds-btn-teal" id="copy-ds-broadcast">Copy Broadcast Copy</button>
+              <button type="button" class="btn ds-btn-gold" id="ds-join-meet">Join Live Meet (7:00 PM) ↗</button>
+              <button type="button" class="btn ds-btn-teal" id="ds-open-ai">OpenAI Student Helper ✨</button>
+              <a href="https://wa.me/919199930139?text=Namaste%2C%20I%20want%20to%20join%20Siksha%20AcadE's%2060-Day%20Digital%20Skills%20Batch%20(Dec%202026)." target="_blank" rel="noopener noreferrer" class="btn ds-btn-outline" id="ds-whatsapp-cta">WhatsApp: +91 91999 30139 ↗</a>
+              <div class="ds-batch__actions-row">
+                <button type="button" class="btn ds-btn-outline btn--sm" data-open-inquiry="Digital Skills Batch (Dec 2026) — 60-Day Live Online">Register Online</button>
+                <button type="button" class="btn ds-btn-outline btn--sm" id="copy-ds-broadcast">Copy Broadcast</button>
+              </div>
             </div>
           </div>
 
@@ -489,7 +493,10 @@
             <h2 class="section-heading" data-i18n="classTitle">Live Classroom Hall</h2>
             <p class="section-lead" style="color: rgba(250, 247, 242, 0.8);" data-i18n="classLead">Our daily interactive timetable blends Humanities lectures, government exam practice, computer lab modules, and spoken English—all conducted live via Google Meet with disciplined classroom protocol.</p>
           </div>
-          <button type="button" class="btn btn--gold" id="open-join-modal" data-i18n="classJoinBtn">Enter Live Classroom</button>
+          <div class="classroom-actions-bar">
+            <button type="button" class="btn btn--gold" id="open-join-modal" data-i18n="classJoinBtn">Join Live Google Meet</button>
+            <button type="button" class="btn btn--outline-light" id="classroom-open-ai">OpenAI Helper ✨</button>
+          </div>
         </div>
 
         <div class="classroom-topbar reveal">
@@ -983,52 +990,117 @@
     </div>
   </div>
 
-  <!-- Live Classroom Join / Readiness Modal -->
+  <!-- Live Classroom Join / Google Meet Hub Modal -->
   <div class="modal-backdrop" id="classroom-modal-backdrop" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="classroom-modal-title">
       <div class="modal__header">
         <div>
-          <span class="eyebrow" style="margin-bottom: 6px;">Pre-Class Readiness</span>
-          <h3 class="modal__title" id="classroom-modal-title">Enter Live Classroom Hall</h3>
+          <span class="eyebrow" style="margin-bottom: 4px;">Google Meet Live Classroom</span>
+          <h3 class="modal__title" id="classroom-modal-title">Join Live Class on Google Meet</h3>
         </div>
         <button type="button" class="modal__close" data-close-modal="classroom-modal-backdrop" aria-label="Close modal">&times;</button>
       </div>
       <div class="modal__body">
-        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-secondary);">Confirm all five Siksha Academy classroom standards before entering your live Google Meet session (Mon–Sat 6:00 PM IST, Sun 10:00 AM IST).</p>
+        <div class="meet-launcher">
+          <div class="meet-batch-tabs" role="tablist" aria-label="Select live batch">
+            <button type="button" class="meet-batch-tab is-active" data-meet-batch="digitalSkills">Digital Skills · 7:00–8:30 PM IST</button>
+            <button type="button" class="meet-batch-tab" data-meet-batch="samarth">Batch Samarth · 6:00–7:15 PM IST</button>
+          </div>
+          <p id="meet-batch-status" style="margin: 0 0 10px; font-size: 0.82rem; color: var(--ink-secondary);">Enter the Google Meet code or link shared in your WhatsApp batch group, or open Google Meet directly.</p>
+          <div class="meet-input-row">
+            <label for="meet-code-input" class="sr-only">Google Meet code or URL</label>
+            <input type="text" id="meet-code-input" placeholder="e.g. abc-defg-hij or meet.google.com/..." autocomplete="off" />
+            <button type="button" class="btn btn--primary btn--sm" id="launch-meet-btn">Join Meet ↗</button>
+          </div>
+          <div class="meet-quick-links">
+            <a href="https://meet.google.com/" target="_blank" rel="noopener noreferrer" style="color: var(--teal-deep); font-weight: 600; border-bottom: 1px solid var(--border-strong);">Open Google Meet Home ↗</a>
+            <a id="meet-whatsapp-link" href="https://wa.me/919199930139?text=Namaste%2C%20please%20share%20today's%20Google%20Meet%20class%20link." target="_blank" rel="noopener noreferrer" style="color: #0f766e; font-weight: 700; border-bottom: 1px solid rgba(15,118,110,0.4);">Get Link on WhatsApp ↗</a>
+          </div>
+        </div>
+
+        <p style="margin: 0; font-size: 0.84rem; color: var(--ink-muted);">Quick Pre-Class Readiness (confirm all 5 rules before joining):</p>
         <div class="checklist" id="join-checklist">
           <label class="checklist-item">
             <input type="checkbox" class="join-check" />
-            <div><strong>1. Punctual &amp; Signed In</strong><span>I am using my registered student Google account 5 minutes prior to class.</span></div>
+            <div><strong>1. Punctual &amp; Signed In</strong><span>Registered student Google account, 5 minutes before class.</span></div>
           </label>
           <label class="checklist-item">
             <input type="checkbox" class="join-check" />
-            <div><strong>2. Microphone Muted</strong><span>I will keep my microphone muted unless invited by the instructor.</span></div>
+            <div><strong>2. Microphone Muted</strong><span>Keep mic muted unless invited by the instructor.</span></div>
           </label>
           <label class="checklist-item">
             <input type="checkbox" class="join-check" />
-            <div><strong>3. Academic Chat Discipline</strong><span>I will use the live chat strictly for subject-related questions.</span></div>
+            <div><strong>3. Academic Chat Only</strong><span>Use live chat strictly for subject-related questions.</span></div>
           </label>
           <label class="checklist-item">
             <input type="checkbox" class="join-check" />
-            <div><strong>4. Notebook &amp; Pen Ready</strong><span>I am seated in a quiet space with my Siksha Academy notebook.</span></div>
+            <div><strong>4. Notebook &amp; Pen Ready</strong><span>Seated in a quiet space with your dedicated notebook.</span></div>
           </label>
           <label class="checklist-item">
             <input type="checkbox" class="join-check" />
-            <div><strong>5. Post-Class Vault Revision</strong><span>I will access handwritten notes and recordings from the Study Vault after class.</span></div>
+            <div><strong>5. Post-Class Vault Revision</strong><span>Notes &amp; recordings available in Drive Vault after class.</span></div>
           </label>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
-          <span id="checklist-status" style="font-size: 0.82rem; color: var(--ink-muted);">0 of 5 protocols confirmed</span>
-          <button type="button" class="btn btn--primary" id="confirm-join-btn" disabled>Proceed to Classroom Notice</button>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+          <span id="checklist-status" style="font-size: 0.8rem; color: var(--ink-muted);">0 of 5 protocols confirmed</span>
+          <button type="button" class="btn btn--gold btn--sm" id="confirm-join-btn" disabled>Ready for Class</button>
         </div>
-        <div class="form-receipt" id="classroom-link-notice" hidden>
-          <h4>Ready for Live Session</h4>
-          <p>Your faculty shares the verified Google Meet link inside your registered student portal before each class block. Need access? Submit an admission request below.</p>
-          <button type="button" class="btn btn--gold btn--sm" id="classroom-request-access">Request Batch Samarth Access</button>
+        <div class="form-receipt" id="classroom-link-notice" hidden style="margin-top: 12px; padding: 12px 14px;">
+          <p style="margin: 0 0 8px; font-size: 0.84rem;"><strong>Protocol confirmed!</strong> Paste your class Meet code above and click <em>Join Meet ↗</em>, or request your seat on WhatsApp.</p>
+          <button type="button" class="btn btn--outline btn--sm" id="classroom-request-access">Request Batch Access</button>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Floating OpenAI Student Helping Hand -->
+  <button type="button" class="ai-fab" id="ai-fab" aria-expanded="false" aria-controls="ai-drawer" aria-label="Open Siksha AI Helping Hand">
+    <span class="ai-fab__dot" aria-hidden="true"></span>
+    <span>AI Helping Hand</span>
+  </button>
+
+  <aside class="ai-drawer" id="ai-drawer" role="dialog" aria-label="Siksha AI Helping Hand" aria-hidden="true">
+    <div class="ai-drawer__header">
+      <div class="ai-drawer__brand">
+        <span class="ai-drawer__seal">
+          <img src="assets/siksha-logo.png" alt="Siksha Academy Seal" />
+        </span>
+        <div>
+          <h3 class="ai-drawer__title">Siksha AI Helping Hand</h3>
+          <span class="ai-drawer__sub">OpenAI ChatGPT Tutor · Hindi &amp; English</span>
+        </div>
+      </div>
+      <button type="button" class="ai-drawer__close" id="ai-drawer-close" aria-label="Close AI Helper">&times;</button>
+    </div>
+
+    <div class="ai-drawer__chips" id="ai-chips">
+      <button type="button" class="ai-chip" data-ai-chip="BSEB Arts History &amp; Polity doubt">Arts Doubt</button>
+      <button type="button" class="ai-chip" data-ai-chip="Bihar GK important topics for competitive exams">Bihar GK</button>
+      <button type="button" class="ai-chip" data-ai-chip="Speed Math zero-formula trick">Speed Math</button>
+      <button type="button" class="ai-chip" data-ai-chip="Canva poster aur video editing tips">Canva &amp; Video</button>
+      <button type="button" class="ai-chip" data-ai-chip="Google Workspace &amp; AI tools kaise sikhein">Workspace &amp; AI</button>
+      <button type="button" class="ai-chip" data-ai-chip="Spoken English aur JAM practice">Spoken English</button>
+      <button type="button" class="ai-chip" data-ai-chip="Google Meet live class kaise join karein?">Join Meet Help</button>
+    </div>
+
+    <div class="ai-drawer__messages" id="ai-messages" aria-live="polite">
+      <div class="ai-msg ai-msg--bot">
+        Namaste! Main hoon <strong>Siksha AI Helping Hand</strong>. Apna koi bhi padhai ka sawal (BSEB Arts, Bihar GK, Speed Math, Computer, Canva, English ya Live Meet) likhiye — main turant guide karunga aur aapke liye seedha <strong>OpenAI ChatGPT</strong> tutor link bhi bana dunga!
+        <div class="ai-msg__actions">
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="ai-action-link ai-action-link--openai">Open ChatGPT (OpenAI) ↗</a>
+          <a href="https://meet.google.com/" target="_blank" rel="noopener noreferrer" class="ai-action-link ai-action-link--copy">Open Google Meet ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-drawer__note">Built-in quick guide · Click <strong>Open in ChatGPT ↗</strong> for full live OpenAI answers (no API key exposed).</div>
+
+    <form class="ai-drawer__form" id="ai-form" autocomplete="off">
+      <label for="ai-input" class="sr-only">Ask your study question</label>
+      <input type="text" id="ai-input" placeholder="Apna sawal likho / Ask a study doubt…" required />
+      <button type="submit" class="btn btn--primary btn--sm" id="ai-send-btn">Ask</button>
+    </form>
+  </aside>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

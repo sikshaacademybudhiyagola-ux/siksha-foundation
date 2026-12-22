@@ -2584,3 +2584,384 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Google Meet Launcher & OpenAI Student Helping Hand Drawer
+   ========================================================================== */
+.ds-batch__actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.classroom-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.meet-launcher {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.meet-batch-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.meet-batch-tab {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.meet-batch-tab.is-active {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: #ffffff;
+}
+
+.meet-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.meet-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.meet-input-row input:focus {
+  outline: none;
+  border-color: var(--teal-deep);
+  box-shadow: 0 0 0 3px rgba(13, 43, 51, 0.08);
+}
+
+.meet-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Floating AI Helping Hand Launcher */
+.ai-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 180;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(219, 176, 92, 0.72);
+  background: linear-gradient(145deg, #0d2b33 0%, #123e49 100%);
+  color: #faf7f2;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 32px rgba(9, 31, 37, 0.34);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s ease;
+}
+
+.ai-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(9, 31, 37, 0.42);
+  background: linear-gradient(145deg, #103741 0%, #0d9488 100%);
+}
+
+.ai-fab__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffc107;
+  flex-shrink: 0;
+}
+
+/* AI Student Helping Hand Drawer */
+.ai-drawer {
+  position: fixed;
+  right: 22px;
+  bottom: 82px;
+  z-index: 190;
+  width: min(410px, calc(100vw - 28px));
+  height: min(540px, calc(100vh - 174px));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(9, 31, 37, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease), transform 0.24s var(--ease);
+}
+
+.ai-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ai-drawer__header {
+  background: linear-gradient(135deg, #0b192c 0%, #0d2b33 65%, #0f5c5c 100%);
+  color: #faf7f2;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1.5px solid rgba(255, 193, 7, 0.45);
+}
+
+.ai-drawer__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-drawer__seal {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #ffc107;
+  padding: 1px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-drawer__seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ai-drawer__title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.ai-drawer__sub {
+  font-size: 0.7rem;
+  color: #5eead4;
+  display: block;
+  margin-top: 2px;
+}
+
+.ai-drawer__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ai-drawer__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ai-drawer__chips {
+  padding: 10px 12px 8px;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--teal-deep);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+.ai-chip:hover {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: #ffffff;
+}
+
+.ai-drawer__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fdfcfa;
+}
+
+.ai-msg {
+  max-width: 92%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.ai-msg--bot {
+  align-self: flex-start;
+  background: #f1ece2;
+  color: var(--ink);
+  border-bottom-left-radius: 3px;
+}
+
+.ai-msg--user {
+  align-self: flex-end;
+  background: var(--teal-deep);
+  color: #ffffff;
+  border-bottom-right-radius: 3px;
+}
+
+.ai-msg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ai-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.ai-action-link--openai {
+  background: #0d9488;
+  color: #ffffff;
+}
+.ai-action-link--openai:hover {
+  background: #0f766e;
+}
+
+.ai-action-link--copy {
+  background: #ffffff;
+  color: var(--teal-deep);
+  border-color: var(--border-strong);
+}
+.ai-action-link--copy:hover {
+  background: var(--teal-deep);
+  color: #ffffff;
+}
+
+.ai-drawer__note {
+  padding: 6px 12px;
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.ai-drawer__form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+}
+
+.ai-drawer__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: #fdfcfa;
+}
+
+.ai-drawer__form input:focus {
+  outline: none;
+  border-color: var(--teal-deep);
+}
+
+@media (max-width: 600px) {
+  .ai-fab {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+  .ai-drawer {
+    right: 14px;
+    bottom: 66px;
+    width: calc(100vw - 28px);
+    height: min(500px, calc(100vh - 90px));
+  }
+  .meet-input-row {
+    flex-direction: column;
+  }
+  .ds-batch__actions-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .ai-fab,
+  .ai-drawer {
+    display: none !important;
+  }
+}
+
+#digital-skills {
+  scroll-margin-top: calc(var(--header-h) + 22px);
+}
+
+@media (max-width: 600px) {
+  .ai-drawer {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}

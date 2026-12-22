@@ -384,40 +384,38 @@
       hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
     }).toUpperCase() + ' IST';
 
-    if (day >= 1 && day <= 6 && mins >= 18 * 60 && mins < 19 * 60 + 15) {
+    if (day === 0 && mins >= 10 * 60 && mins < 12 * 60) {
+      statusLabelEl.textContent = 'ASSESSMENT WINDOW';
+      nextClassEl.textContent = 'Sunday Full-Length Mock Test underway (started 10:00 AM IST sharp).';
+    } else if (mins >= 19 * 60 + 15 && mins < 20 * 60 + 30) {
+      statusLabelEl.textContent = 'LIVE DIGITAL SKILLS WINDOW';
+      nextClassEl.textContent = 'In session: Digital Skills Batch — 7:00 PM – 8:30 PM IST daily (60-Day Live).';
+    } else if (day >= 1 && day <= 6 && mins >= 19 * 60 && mins < 19 * 60 + 15) {
+      statusLabelEl.textContent = 'LIVE OVERLAP WINDOW';
+      nextClassEl.textContent = 'Batch Samarth (ends 7:15 PM) & Digital Skills Batch (7:00–8:30 PM IST) both live!';
+    } else if (day >= 1 && day <= 6 && mins >= 18 * 60 && mins < 19 * 60) {
       statusLabelEl.textContent = 'LIVE SESSION WINDOW';
       if (day <= 4) {
         nextClassEl.textContent = mins < 18 * 60 + 45
           ? 'In session: BSEB Arts Core Lecture (ends 06:45 PM IST)'
-          : mins < 19 * 60 + 5
-          ? 'In session: Govt. Exam GK Special (ends 07:05 PM IST)'
-          : 'In session: Live OMR Drill Session (ends 07:15 PM IST)';
+          : 'In session: Govt. Exam GK Special (Digital Skills starts 07:00 PM IST)';
       } else {
         nextClassEl.textContent = mins < 18 * 60 + 45
           ? 'In session: Speed Math Calculations (ends 06:45 PM IST)'
-          : mins < 19 * 60 + 5
-          ? 'In session: Virtual Computer Lab (ends 07:05 PM IST)'
-          : 'In session: Spoken English Practice (ends 07:15 PM IST)';
+          : 'In session: Virtual Computer Lab (Digital Skills starts 07:00 PM IST)';
       }
-    } else if (day === 0 && mins >= 10 * 60 && mins < 12 * 60) {
-      statusLabelEl.textContent = 'ASSESSMENT WINDOW';
-      nextClassEl.textContent = 'Sunday Full-Length Mock Test underway (started 10:00 AM IST sharp).';
     } else {
       statusLabelEl.textContent = 'IST SCHEDULE MONITOR';
       if (day === 0 && mins < 10 * 60) {
-        nextClassEl.textContent = 'Next session: Today at 10:00 AM IST — Full-Length Mock Test.';
-      } else if (day === 0) {
-        nextClassEl.textContent = 'Next session: Monday at 06:00 PM IST — BSEB Arts Core Lecture.';
-      } else if (mins < 18 * 60) {
-        nextClassEl.textContent = day <= 4
-          ? 'Next session: Today at 06:00 PM IST — BSEB Arts & Govt. Prep Core.'
-          : 'Next session: Today at 06:00 PM IST — Speed Math & Skill Enhancement.';
+        nextClassEl.textContent = 'Next: Sunday Mock Test (10:00 AM) · Digital Skills (7:00–8:30 PM IST).';
+      } else if (mins < 18 * 60 && day !== 0) {
+        nextClassEl.textContent = 'Next: Batch Samarth (6:00 PM) · Digital Skills Batch (7:00 PM IST).';
+      } else if (mins < 19 * 60) {
+        nextClassEl.textContent = 'Next: Digital Skills Batch today at 07:00 PM – 08:30 PM IST.';
       } else if (day === 6) {
-        nextClassEl.textContent = 'Next session: Sunday at 10:00 AM IST — Full-Length Mock Test.';
+        nextClassEl.textContent = 'Next: Sunday Full-Length Mock Test (10:00 AM IST sharp).';
       } else {
-        nextClassEl.textContent = day < 4
-          ? 'Next session: Tomorrow at 06:00 PM IST — BSEB Arts & Govt. Prep Core.'
-          : 'Next session: Tomorrow at 06:00 PM IST — Speed Math & Skill Enhancement.';
+        nextClassEl.textContent = 'Next: Tomorrow — Batch Samarth (6:00 PM) & Digital Skills (7:00 PM IST).';
       }
     }
   }
@@ -585,22 +583,91 @@
     });
   });
 
-  /* ---------- Live Classroom Join Modal ---------- */
+  /* ---------- Live Classroom & Google Meet Hub Modal ---------- */
+  // Faculty: paste permanent Google Meet room URLs here when finalized (leave '' to let students enter their class code).
+  const MEET_CONFIG = {
+    digitalSkills: {
+      label: 'Digital Skills Batch (7:00–8:30 PM IST)',
+      url: '',
+      whatsappText: "Namaste, please share today's Google Meet link for Digital Skills Batch (Dec 2026)."
+    },
+    samarth: {
+      label: 'Batch Samarth (6:00–7:15 PM IST)',
+      url: '',
+      whatsappText: "Namaste, please share today's Google Meet link for Batch Samarth (BSEB Arts)."
+    }
+  };
+
+  let activeMeetBatch = 'digitalSkills';
   const openJoinBtn = $('#open-join-modal');
   const openChecklistBtn = $('#open-checklist-btn');
+  const dsJoinMeetBtn = $('#ds-join-meet');
+  const meetCodeInput = $('#meet-code-input');
+  const launchMeetBtn = $('#launch-meet-btn');
+  const meetBatchStatus = $('#meet-batch-status');
+  const meetWhatsappLink = $('#meet-whatsapp-link');
   const checks = $$('.join-check');
   const checklistStatus = $('#checklist-status');
   const confirmJoinBtn = $('#confirm-join-btn');
   const linkNotice = $('#classroom-link-notice');
   const reqAccessBtn = $('#classroom-request-access');
 
-  function openClassroomModal() {
-    linkNotice.hidden = true;
+  function setMeetBatch(batchKey) {
+    activeMeetBatch = MEET_CONFIG[batchKey] ? batchKey : 'digitalSkills';
+    const cfg = MEET_CONFIG[activeMeetBatch];
+    $$('[data-meet-batch]').forEach((tab) => {
+      tab.classList.toggle('is-active', tab.dataset.meetBatch === activeMeetBatch);
+    });
+    if (meetCodeInput) meetCodeInput.value = cfg.url || '';
+    if (meetBatchStatus) {
+      meetBatchStatus.textContent = cfg.url
+        ? `Ready for ${cfg.label}. Click "Join Meet ↗" to enter the live classroom.`
+        : `Enter the Google Meet code or link shared in your WhatsApp group for ${cfg.label}.`;
+    }
+    if (meetWhatsappLink) {
+      meetWhatsappLink.href = `https://wa.me/919199930139?text=${encodeURIComponent(cfg.whatsappText)}`;
+    }
+  }
+
+  function normalizeMeetUrl(raw) {
+    const val = (raw || '').trim();
+    if (!val) return null;
+    if (/^https:\/\/meet\.google\.com\/[a-z0-9-]+/i.test(val)) return val;
+    if (/^meet\.google\.com\/[a-z0-9-]+/i.test(val)) return `https://${val}`;
+    const cleanCode = val.replace(/\s+/g, '');
+    if (/^[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(cleanCode) || /^[a-z0-9-]{6,32}$/i.test(cleanCode)) {
+      return `https://meet.google.com/${cleanCode.toLowerCase()}`;
+    }
+    return null;
+  }
+
+  function openClassroomModal(batchKey = 'digitalSkills') {
+    if (linkNotice) linkNotice.hidden = true;
+    setMeetBatch(batchKey);
     openModal('classroom-modal-backdrop');
   }
 
-  if (openJoinBtn) openJoinBtn.addEventListener('click', openClassroomModal);
-  if (openChecklistBtn) openChecklistBtn.addEventListener('click', openClassroomModal);
+  if (openJoinBtn) openJoinBtn.addEventListener('click', () => openClassroomModal('digitalSkills'));
+  if (openChecklistBtn) openChecklistBtn.addEventListener('click', () => openClassroomModal('samarth'));
+  if (dsJoinMeetBtn) dsJoinMeetBtn.addEventListener('click', () => openClassroomModal('digitalSkills'));
+
+  $$('[data-meet-batch]').forEach((tab) => {
+    tab.addEventListener('click', () => setMeetBatch(tab.dataset.meetBatch));
+  });
+
+  if (launchMeetBtn) {
+    launchMeetBtn.addEventListener('click', () => {
+      const cfg = MEET_CONFIG[activeMeetBatch];
+      const url = normalizeMeetUrl((meetCodeInput && meetCodeInput.value) || cfg.url);
+      if (!url) {
+        showToast('Enter a valid Meet code (e.g. abc-defg-hij) or tap Get Link on WhatsApp.');
+        meetCodeInput?.focus();
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Opening Google Meet class…');
+    });
+  }
 
   checks.forEach((cb) => {
     cb.addEventListener('change', () => {
@@ -620,7 +687,9 @@
   if (reqAccessBtn) {
     reqAccessBtn.addEventListener('click', () => {
       closeModal('classroom-modal-backdrop');
-      jumpToInquiry('Student Admission — Batch Samarth');
+      jumpToInquiry(activeMeetBatch === 'digitalSkills'
+        ? 'Digital Skills Batch (Dec 2026) — 60-Day Live Online'
+        : 'Student Admission — Batch Samarth');
     });
   }
 
@@ -723,4 +792,135 @@
       }
     });
   }
+
+  /* ---------- OpenAI ChatGPT Student Helping Hand Drawer ---------- */
+  const aiFab = $('#ai-fab');
+  const aiDrawer = $('#ai-drawer');
+  const aiClose = $('#ai-drawer-close');
+  const aiForm = $('#ai-form');
+  const aiInput = $('#ai-input');
+  const aiMessages = $('#ai-messages');
+  const dsOpenAi = $('#ds-open-ai');
+  const classroomOpenAi = $('#classroom-open-ai');
+
+  function toggleAiDrawer(forceOpen) {
+    if (!aiDrawer || !aiFab) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !aiDrawer.classList.contains('is-open');
+    aiDrawer.classList.toggle('is-open', willOpen);
+    aiDrawer.setAttribute('aria-hidden', String(!willOpen));
+    aiFab.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) setTimeout(() => aiInput?.focus(), 180);
+  }
+
+  if (aiFab) aiFab.addEventListener('click', () => toggleAiDrawer());
+  if (aiClose) aiClose.addEventListener('click', () => toggleAiDrawer(false));
+  if (dsOpenAi) dsOpenAi.addEventListener('click', () => toggleAiDrawer(true));
+  if (classroomOpenAi) classroomOpenAi.addEventListener('click', () => toggleAiDrawer(true));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && aiDrawer && aiDrawer.classList.contains('is-open')) {
+      toggleAiDrawer(false);
+    }
+  });
+
+  function buildTutorReply(question) {
+    const q = question.toLowerCase();
+    let tip = 'Aapka sawal badhiya hai! Is topic ko step-by-step aur aasan Hindi/English me samajhne ke liye neeche "Open in ChatGPT" button par click karein — aapka tailored prompt OpenAI ChatGPT me turant khul jayega.';
+    let extraAction = '';
+
+    if (q.includes('meet') || q.includes('join') || q.includes('class link') || q.includes('live class')) {
+      tip = 'Google Meet live class join karne ke 3 aasan steps:\n1. Registered Google email se login rakhein.\n2. Class se 5 min pehle (Batch Samarth 5:55 PM / Digital Skills 6:55 PM IST) mic mute karke join karein.\n3. Upar "Join Live Meet" me apna WhatsApp Meet code dalein ya seedha link maangne ke liye button dabayein.';
+      extraAction = 'meet';
+    } else if (q.includes('bihar') || q.includes('gk') || q.includes('bpsc') || q.includes('ssc') || q.includes('railway')) {
+      tip = 'Bihar GK & Govt. Exam ke liye roz 20 min focus karein: Prachin Bihar (Magadh, Maurya, Gupta), 1857 me Kunwar Singh, Bihar ka bhugol/nadiyan (Kosi, Ganga), aur Monthly Current Affairs. Study Vault me code: 2026-08-25_BiharGK_Complete_Digest.';
+    } else if (q.includes('arts') || q.includes('history') || q.includes('polity') || q.includes('bseb') || q.includes('civics')) {
+      tip = 'BSEB Arts (11th & 12th) me 90+ ke liye har chapter ki 1-page timeline + 50% objective MCQ drill banayein. Handwritten notes Study Vault se download karein (2026-08-24_History_1857-Revolt_Notes) aur live class me notebook saath rakhein.';
+    } else if (q.includes('math') || q.includes('speed') || q.includes('trick') || q.includes('aptitude')) {
+      tip = 'Zero-Formula Speed Math trick: Percentage ko fractions me yaad karein (1/4=25%, 1/8=12.5%, 1/6=16.67%) aur ratio method se questions solve karein. Fri–Sat 6:00 PM IST class aur Sunday Mock Test me zaroor judiye.';
+    } else if (q.includes('canva') || q.includes('video') || q.includes('edit') || q.includes('poster') || q.includes('design')) {
+      tip = 'Canva & Video Editing (Digital Skills Batch · 25 Dec): Clean poster ke liye sirf 2 fonts + 3 colors use karein aur 3-sec hook rakhein. 7:00–8:30 PM IST daily live practical session me step-by-step sikhaya jayega.';
+    } else if (q.includes('workspace') || q.includes('typing') || q.includes('ai') || q.includes('chatgpt') || q.includes('prompt') || q.includes('computer')) {
+      tip = 'Smart Prompt Formula (ChatGPT / AI Tools): [Role] + [Topic] + [Language/Level] + [Format]. Example: "Act as a Bihar Board teacher, explain Fundamental Rights in simple Hindi with 5 MCQ questions." Daily practice: Typing + Google Docs/Sheets.';
+    } else if (q.includes('english') || q.includes('spoken') || q.includes('jam') || q.includes('interview')) {
+      tip = 'Spoken English & JAM tip: Roz 5 naye shabd seekhein, sheeshe ke saamne 1 minute (JAM) bina ruke kisi simple topic par bolein, aur ChatGPT se apni grammar check karwayein.';
+    }
+
+    const tutorPrompt = `You are a supportive teacher at Siksha Academy (Banmankhi, Purnia, Bihar). Answer the following student question step-by-step in simple Hinglish/Hindi and English with practical examples and 2 quick practice questions:\n\nStudent Question: ${question}`;
+    return { tip, tutorPrompt, extraAction };
+  }
+
+  function appendAiMessage(question) {
+    if (!aiMessages || !question.trim()) return;
+    const cleanQ = question.trim();
+
+    const userBubble = document.createElement('div');
+    userBubble.className = 'ai-msg ai-msg--user';
+    userBubble.textContent = cleanQ;
+    aiMessages.appendChild(userBubble);
+
+    const { tip, tutorPrompt, extraAction } = buildTutorReply(cleanQ);
+    const chatgptUrl = `https://chatgpt.com/?q=${encodeURIComponent(tutorPrompt)}`;
+
+    const botBubble = document.createElement('div');
+    botBubble.className = 'ai-msg ai-msg--bot';
+    const textDiv = document.createElement('div');
+    textDiv.style.whiteSpace = 'pre-line';
+    textDiv.textContent = tip;
+    botBubble.appendChild(textDiv);
+
+    const actions = document.createElement('div');
+    actions.className = 'ai-msg__actions';
+
+    const openLink = document.createElement('a');
+    openLink.href = chatgptUrl;
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.className = 'ai-action-link ai-action-link--openai';
+    openLink.textContent = 'Open in ChatGPT (OpenAI) ↗';
+    actions.appendChild(openLink);
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'ai-action-link ai-action-link--copy';
+    copyBtn.textContent = 'Copy Prompt';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(tutorPrompt);
+        showToast('ChatGPT prompt copied!');
+      } catch {
+        showToast('Tap Open in ChatGPT to continue.');
+      }
+    });
+    actions.appendChild(copyBtn);
+
+    if (extraAction === 'meet') {
+      const meetBtn = document.createElement('button');
+      meetBtn.type = 'button';
+      meetBtn.className = 'ai-action-link ai-action-link--copy';
+      meetBtn.textContent = 'Open Meet Join Hub';
+      meetBtn.addEventListener('click', () => {
+        toggleAiDrawer(false);
+        openClassroomModal('digitalSkills');
+      });
+      actions.appendChild(meetBtn);
+    }
+
+    botBubble.appendChild(actions);
+    aiMessages.appendChild(botBubble);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+
+  if (aiForm) {
+    aiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = aiInput ? aiInput.value : '';
+      if (!val.trim()) return;
+      appendAiMessage(val);
+      aiInput.value = '';
+    });
+  }
+
+  $$('[data-ai-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => appendAiMessage(chip.dataset.aiChip));
+  });
 })();
