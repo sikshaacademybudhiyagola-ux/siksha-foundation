@@ -1067,6 +1067,65 @@
   const dsPrintBtn = $('#ds-print-syllabus');
   let activeDsWeek = 1; // 0 = show all 60 days
 
+  /* ---------- Dynamic Live Batch Day (25 Dec 2026 = Day 1, IST) ---------- */
+  function getDigitalSkillsLiveDay() {
+    const now = new Date();
+    const istDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+    const todayMidnight = Date.UTC(istDate.getFullYear(), istDate.getMonth(), istDate.getDate());
+    const startMidnight = Date.UTC(2026, 11, 25); // 25 Dec 2026
+    const diffDays = Math.floor((todayMidnight - startMidnight) / 86400000) + 1;
+    if (diffDays < 1) return { state: 'upcoming', day: 1, daysLeft: 1 - diffDays };
+    if (diffDays > 60) return { state: 'completed', day: 60 };
+    return { state: 'live', day: diffDays };
+  }
+
+  const liveBatchInfo = getDigitalSkillsLiveDay();
+  const dsLiveBadge = $('#ds-live-day-badge');
+  const annLiveLabel = $('#ann-live-label');
+  const annLiveText = $('#ann-live-text');
+  if (liveBatchInfo.state === 'live') {
+    if (dsLiveBadge) dsLiveBadge.textContent = `LIVE NOW · DAY ${liveBatchInfo.day} OF 60`;
+    if (annLiveLabel) annLiveLabel.textContent = `LIVE · DAY ${liveBatchInfo.day}/60`;
+    if (annLiveText) annLiveText.textContent = `Digital Skills Batch (7:00–8:30 PM IST daily) — Day ${liveBatchInfo.day} live today.`;
+    I18N.en.annLabel = `LIVE · DAY ${liveBatchInfo.day}/60`;
+    I18N.en.annText = `Digital Skills Batch (7:00–8:30 PM IST daily) — Day ${liveBatchInfo.day} live today.`;
+    I18N.en.annCta = "Open Today's Class →";
+    I18N.hi.annLabel = `लाइव · दिन ${liveBatchInfo.day}/60`;
+    I18N.hi.annText = `डिजिटल स्किल्स बैच (शाम 7:00–8:30 बजे रोज़) — आज Day ${liveBatchInfo.day} की क्लास।`;
+    I18N.hi.annCta = 'आज की क्लास देखें →';
+  } else if (liveBatchInfo.state === 'upcoming') {
+    if (dsLiveBadge) dsLiveBadge.textContent = `LAUNCHING · 25 DEC 2026`;
+  } else {
+    if (dsLiveBadge) dsLiveBadge.textContent = `BATCH COMPLETED · 60 DAYS`;
+  }
+
+  /* ---------- 60-Day Student Progress Tracker (localStorage) ---------- */
+  const PROGRESS_KEY = 'siksha_ds_progress_v1';
+  let completedDays = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]');
+    if (Array.isArray(saved)) completedDays = new Set(saved.filter((n) => Number.isInteger(n) && n >= 1 && n <= 60));
+  } catch {
+    completedDays = new Set();
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(completedDays).sort((a, b) => a - b)));
+    } catch { /* ignore private-mode quota issues */ }
+  }
+
+  function updateProgressUI() {
+    const count = completedDays.size;
+    const pct = Math.round((count / 60) * 100);
+    const fill = $('#ds-progress-fill');
+    const text = $('#ds-progress-text');
+    const track = $('#ds-progress-track');
+    if (fill) fill.style.width = `${pct}%`;
+    if (track) track.setAttribute('aria-valuenow', String(count));
+    if (text) text.textContent = `Your Progress: ${count} / 60 days completed (${pct}% · saved on this device)`;
+  }
+
   function renderDsTabs() {
     if (!dsWeekTabs) return;
     const btns = DS_WEEKS.map((w) => `
@@ -1103,18 +1162,73 @@
             <span class="ds-week-card__motto">मोटो: ${escapeHtml(w.motto)}</span>
           </div>
           <ul class="ds-day-list">
-            ${matchedDays.map(([num, text, tag]) => `
-              <li class="ds-day-item${tag ? ' ds-day-item--milestone' : ''}">
+            ${matchedDays.map(([num, text, tag]) => {
+              const isDone = completedDays.has(num);
+              const isToday = liveBatchInfo.state === 'live' && num === liveBatchInfo.day;
+              return `
+              <li class="ds-day-item${tag ? ' ds-day-item--milestone' : ''}${isDone ? ' ds-day-item--done' : ''}${isToday ? ' ds-day-item--today' : ''}">
+                <button type="button" class="ds-day-check" data-toggle-day="${num}" aria-label="Mark Day ${num} as ${isDone ? 'incomplete' : 'complete'}" aria-pressed="${isDone}">${isDone ? '✓' : ''}</button>
                 <span class="ds-day-num">Day ${num}</span>
-                <span class="ds-day-text">${escapeHtml(text)}${tag ? ` <span class="ds-day-tag">${escapeHtml(tag)}</span>` : ''}</span>
-              </li>
-            `).join('')}
+                <span class="ds-day-text">${escapeHtml(text)}${isToday ? ' <span class="ds-day-today-tag">TODAY</span>' : ''}${tag ? ` <span class="ds-day-tag">${escapeHtml(tag)}</span>` : ''}</span>
+              </li>`;
+            }).join('')}
           </ul>
         </div>
       `;
     }).join('');
 
     dsWeekPanel.innerHTML = html || '<div class="ds-empty">कोई मैचिंग टॉपिक नहीं मिला। दूसरा शब्द खोजें (जैसे Canva, AI, Excel, Reel, Resume)।</div>';
+    updateProgressUI();
+  }
+
+  if (dsWeekPanel) {
+    dsWeekPanel.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-day]');
+      if (!btn) return;
+      const dayNum = Number(btn.dataset.toggleDay);
+      if (completedDays.has(dayNum)) {
+        completedDays.delete(dayNum);
+      } else {
+        completedDays.add(dayNum);
+        if (completedDays.size === 60) {
+          showToast('Congratulations! All 60 Digital Skills days completed!');
+        } else if (completedDays.size % 10 === 0) {
+          showToast(`Great job! ${completedDays.size} of 60 days completed.`);
+        }
+      }
+      saveProgress();
+      renderDsSyllabus();
+    });
+  }
+
+  const dsJumpToday = $('#ds-jump-today');
+  const dsResetProgress = $('#ds-reset-progress');
+  function jumpToWeekOfDay(dayNum) {
+    const found = DS_WEEKS.find((w) => w.days.some(([n]) => n === dayNum));
+    activeDsWeek = found ? found.week : 1;
+    if (dsSearch) dsSearch.value = '';
+    renderDsTabs();
+    renderDsSyllabus();
+  }
+
+  if (dsJumpToday) {
+    dsJumpToday.textContent = liveBatchInfo.state === 'live'
+      ? `Jump to Today (Day ${liveBatchInfo.day})`
+      : 'Go to Day 1';
+    dsJumpToday.addEventListener('click', () => {
+      jumpToWeekOfDay(liveBatchInfo.day);
+      $('#ds-syllabus')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  if (dsResetProgress) {
+    dsResetProgress.addEventListener('click', () => {
+      if (completedDays.size === 0) return;
+      completedDays.clear();
+      saveProgress();
+      renderDsSyllabus();
+      showToast('60-day progress reset.');
+    });
   }
 
   if (dsWeekTabs) {
@@ -1145,4 +1259,151 @@
 
   renderDsTabs();
   renderDsSyllabus();
+
+  /* ---------- Quick Search Command Palette (Ctrl+K / /) ---------- */
+  const cmdOpenBtn = $('#cmd-open-btn');
+  const mobileCmdBtn = $('#mobile-cmd-btn');
+  const cmdInput = $('#cmd-input');
+  const cmdResults = $('#cmd-results');
+
+  const CMD_ITEMS = [
+    { title: 'Join Live Google Meet', sub: 'Enter class code or open WhatsApp for today’s link', kind: 'Action', run: () => openClassroomModal('digitalSkills') },
+    { title: 'Open Google Classroom', sub: 'classroom.google.com/h/tv — assignments & updates', kind: 'Link', href: 'https://classroom.google.com/h/tv', ext: true },
+    { title: 'OpenAI Student Helping Hand', sub: 'Ask doubts in Hindi/English & launch ChatGPT tutor', kind: 'Action', run: () => toggleAiDrawer(true) },
+    { title: 'Call Official Desk (+91 81023 20911)', sub: 'Direct phone call to Siksha Academy', kind: 'Call', href: 'tel:+918102320911' },
+    { title: 'WhatsApp (+91 81023 20911)', sub: 'Instant chat for admission & Meet links', kind: 'Chat', href: 'https://wa.me/918102320911', ext: true },
+    { title: 'Instagram (@sikshaacademy__banmankhi)', sub: 'Follow updates & scan official QR code', kind: 'Social', href: 'https://www.instagram.com/sikshaacademy__banmankhi/', ext: true },
+    { title: 'Digital Skills Batch (Dec 2026)', sub: '60-day live online batch · 7:00–8:30 PM IST', kind: 'Section', href: '#digital-skills' },
+    { title: 'Batch Samarth (BSEB Arts)', sub: 'Class 11th & 12th 2026–28 session', kind: 'Section', href: '#programs' },
+    { title: 'Live Classroom Hall & Timetable', sub: 'Weekly schedule, IST monitor & 5 rules', kind: 'Section', href: '#classroom' },
+    { title: 'Study Vault & E-Library', sub: 'Curated Drive folder index & file codes', kind: 'Section', href: '#vault' },
+    { title: 'Founder’s Message (CA Ashu Kumar)', sub: 'Read in English or Hindi', kind: 'Section', href: '#founder' },
+    { title: 'Scholarships & Get Involved', sub: 'Sponsor a scholar, volunteer, or partner', kind: 'Section', href: '#involved' },
+    { title: 'Submit Admission / Support Inquiry', sub: 'Generate printable reference slip', kind: 'Section', href: '#contact' },
+    ...DS_WEEKS.flatMap((w) => w.days.map(([num, text, tag]) => ({
+      title: `Day ${num}: ${text}`,
+      sub: w.title + (tag ? ` · ${tag}` : ''),
+      kind: '60-Day',
+      run: () => {
+        jumpToWeekOfDay(num);
+        $('#ds-syllabus')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }))),
+    ...VAULT_ITEMS.map((v) => ({
+      title: v.title,
+      sub: `${v.pillarLabel} · ${v.code}`,
+      kind: 'Vault',
+      run: () => {
+        activeVaultFilter = v.pillar;
+        if (vaultSearch) vaultSearch.value = '';
+        $$('[data-vault-filter]').forEach((c) => c.classList.toggle('is-active', c.dataset.vaultFilter === v.pillar));
+        renderVault();
+        $('#vault')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }))
+  ];
+
+  function renderCmdResults(query) {
+    if (!cmdResults) return;
+    const q = (query || '').trim().toLowerCase();
+    const matches = (q
+      ? CMD_ITEMS.filter((it) => it.title.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q) || it.kind.toLowerCase().includes(q))
+      : CMD_ITEMS.slice(0, 10)
+    ).slice(0, 14);
+
+    if (!matches.length) {
+      cmdResults.innerHTML = '<div class="cmd-empty">No matching topics or shortcuts found.</div>';
+      return;
+    }
+
+    cmdResults.innerHTML = matches.map((it, idx) => `
+      <button type="button" class="cmd-item" role="option" data-cmd-idx="${idx}">
+        <span style="min-width:0;">
+          <span class="cmd-item__title">${escapeHtml(it.title)}</span>
+          <span class="cmd-item__sub">${escapeHtml(it.sub)}</span>
+        </span>
+        <span class="cmd-item__kind">${escapeHtml(it.kind)}</span>
+      </button>
+    `).join('');
+
+    $$('[data-cmd-idx]', cmdResults).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = matches[Number(btn.dataset.cmdIdx)];
+        closeModal('cmd-backdrop');
+        if (item.run) {
+          item.run();
+        } else if (item.href) {
+          if (item.ext) {
+            window.open(item.href, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.hash = item.href;
+          }
+        }
+      });
+    });
+  }
+
+  function openCmdPalette() {
+    closeDrawer();
+    openModal('cmd-backdrop');
+    if (cmdInput) cmdInput.value = '';
+    renderCmdResults('');
+    setTimeout(() => cmdInput?.focus(), 60);
+  }
+
+  if (cmdOpenBtn) cmdOpenBtn.addEventListener('click', openCmdPalette);
+  if (mobileCmdBtn) mobileCmdBtn.addEventListener('click', openCmdPalette);
+  if (cmdInput) cmdInput.addEventListener('input', () => renderCmdResults(cmdInput.value));
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCmdPalette();
+    } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      e.preventDefault();
+      openCmdPalette();
+    }
+  });
+
+  /* ---------- Mobile Dock & Back-to-Top ---------- */
+  const dockMeetBtn = $('#dock-meet-btn');
+  const dockAiBtn = $('#dock-ai-btn');
+  const backToTopBtn = $('#back-to-top');
+
+  if (dockMeetBtn) dockMeetBtn.addEventListener('click', () => openClassroomModal('digitalSkills'));
+  if (dockAiBtn) dockAiBtn.addEventListener('click', () => toggleAiDrawer());
+
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 520);
+    }, { passive: true });
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  /* ---------- Progressive Web App (Service Worker + Install Prompt) ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  let deferredInstallPrompt = null;
+  const pwaInstallBtn = $('#pwa-install-btn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (pwaInstallBtn) pwaInstallBtn.hidden = false;
+  });
+
+  if (pwaInstallBtn) {
+    pwaInstallBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      pwaInstallBtn.hidden = true;
+      closeDrawer();
+      if (outcome === 'accepted') showToast('Siksha Academy installed on your device!');
+    });
+  }
 })();

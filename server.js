@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
@@ -11,6 +12,7 @@ const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
@@ -20,10 +22,14 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2'
 };
 
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.svg']);
+
 const ALLOWED_STATIC = new Set([
   '/index.html',
   '/styles.css',
-  '/app.js'
+  '/app.js',
+  '/manifest.webmanifest',
+  '/sw.js'
 ]);
 
 const server = http.createServer((req, res) => {
@@ -39,7 +45,6 @@ const server = http.createServer((req, res) => {
 
   const isAsset = targetRel.startsWith('/assets/') && !targetRel.includes('..');
   if (!ALLOWED_STATIC.has(targetRel) && !isAsset) {
-    // Single-page fallback for clean section URLs
     if (!path.extname(targetRel)) {
       targetRel = '/index.html';
     } else {
@@ -64,15 +69,34 @@ const server = http.createServer((req, res) => {
     }
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const cacheControl = isAsset ? 'public, max-age=86400' : 'no-cache';
+    const isSw = targetRel === '/sw.js';
+    const cacheControl = isAsset
+      ? 'public, max-age=604800, immutable'
+      : isSw
+      ? 'no-cache'
+      : 'no-cache';
 
-    res.writeHead(200, {
+    const acceptEnc = String(req.headers['accept-encoding'] || '');
+    const useGzip = req.method !== 'HEAD' && COMPRESSIBLE.has(ext) && /\bgzip\b/.test(acceptEnc);
+
+    const headers = {
       'Content-Type': contentType,
-      'Content-Length': stats.size,
       'Cache-Control': cacheControl,
       'X-Content-Type-Options': 'nosniff',
-      'Referrer-Policy': 'strict-origin-when-cross-origin'
-    });
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+    };
+
+    if (useGzip) {
+      headers['Content-Encoding'] = 'gzip';
+      headers['Vary'] = 'Accept-Encoding';
+      res.writeHead(200, headers);
+      fs.createReadStream(filePath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+      return;
+    }
+
+    headers['Content-Length'] = stats.size;
+    res.writeHead(200, headers);
     if (req.method === 'HEAD') {
       res.end();
       return;

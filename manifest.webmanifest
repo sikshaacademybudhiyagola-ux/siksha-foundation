@@ -1,0 +1,45 @@
+{
+  "name": "Siksha Foundation & Siksha Academy",
+  "short_name": "Siksha Academy",
+  "description": "एक कदम सफलता की ओर — Humanities mastery, 60-Day Digital Skills Batch, Live Google Meet classes, Study Vault, and OpenAI Student Helping Hand.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0d2b33",
+  "background_color": "#faf7f2",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Digital Skills Batch",
+      "short_name": "60-Day Batch",
+      "url": "./#digital-skills"
+    },
+    {
+      "name": "Live Classroom Hall",
+      "short_name": "Live Class",
+      "url": "./#classroom"
+    },
+    {
+      "name": "Study Vault Index",
+      "short_name": "Study Vault",
+      "url": "./#vault"
+    }
+  ]
+}
