@@ -8,7 +8,7 @@
   /* ---------- Bilingual UI Dictionary (EN / HI) ---------- */
   const I18N = {
     en: {
-      annLabel: 'Launching 25 Dec 2026',
+      annLabel: 'Starts Mon, 28 Dec · 7:00 PM IST',
       annText: "Siksha AcadE's – Digital Skills Batch (60-Day Live Online · 7:00–8:30 PM IST daily).",
       annCta: 'View Launch Blueprint →',
       brandSub: 'Siksha Academy · Banmankhi, Purnia',
@@ -86,7 +86,7 @@
       contactLead: 'Whether you are a student seeking admission, a parent with questions about Batch Samarth, a volunteer educator, or a donor wishing to sponsor a scholar, we welcome your message.'
     },
     hi: {
-      annLabel: '25 दिसम्बर 2026 से शुरू',
+      annLabel: 'सोमवार, 28 दिसम्बर 2026 से शुरू',
       annText: "शिक्षा एकेड्स – डिजिटल स्किल्स बैच (60 दिन लाइव ऑनलाइन · शाम 7:00–8:30 बजे रोज़)।",
       annCta: 'बैच विवरण देखें →',
       brandSub: 'शिक्षा एकेडमी · बनमनखी, पूर्णिया',
@@ -233,7 +233,7 @@
     { title: 'Tally Prime — Practical Accounting with GST', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Project Guide', code: '2026-08-29_TallyPrime_GST_Manual' },
     { title: 'AI Tools, Prompt Literacy & Basic Graphic Design', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Shortcut Sheet', code: '2026-08-29_AI-Design_Basics_Notes' },
     { title: 'Digital Skills Batch (Dec 2026) — Welcome Kit & Campus Shell', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'Welcome Kit PDF', code: 'SIKSHA_ACADE_CAMPUS_2026' },
-    { title: 'Canva Design, Video Editing & Local Digital Readiness', pillar: 'computer', pillarLabel: 'Computer Lab', format: '60-Day Live Track', code: '2026-12-25_DigitalSkills_Canva-Video_Kit' },
+    { title: 'Canva Design, Video Editing & Local Digital Readiness', pillar: 'computer', pillarLabel: 'Computer Lab', format: '60-Day Live Track', code: '2026-12-28_DigitalSkills_Canva-Video_Kit' },
     { title: 'Spoken English — Grammar, Vocabulary & Pronunciation', pillar: 'english', pillarLabel: 'Spoken English', format: 'Practice Sheet', code: '2026-08-28_English_Daily-Vocab_List' },
     { title: 'Public Speaking & JAM (Just A Minute) Topic Bank', pillar: 'english', pillarLabel: 'Spoken English', format: 'Speaking Scripts', code: '2026-08-29_English_JAM-Topics_Guide' },
     { title: 'Interview Prep, Resume Writing & Time Management', pillar: 'english', pillarLabel: 'Spoken English', format: 'Workshop Notes', code: '2026-08-29_LifeSkills_Resume-Prep_Notes' }
@@ -622,7 +622,7 @@
     if (meetBatchStatus) {
       meetBatchStatus.textContent = cfg.url
         ? `Ready for ${cfg.label}. Click "Join Meet ↗" to enter the live classroom.`
-        : `Enter the Google Meet code or link shared in your WhatsApp group for ${cfg.label}.`;
+        : `Verified/Green-Listed students receive the Live Meet link in Classroom or WhatsApp for ${cfg.label}. Enter that code or link here.`;
     }
     if (meetWhatsappLink) {
       meetWhatsappLink.href = `https://wa.me/918102320911?text=${encodeURIComponent(cfg.whatsappText)}`;
@@ -773,7 +773,7 @@
   /* ---------- Digital Skills Batch: Ready-to-Send WhatsApp Copy ---------- */
   const copyDsBtn = $('#copy-ds-broadcast');
   const dsBroadcastText = [
-    "Siksha AcadE's – 60-Day Digital Skills Batch (25 Dec से शुरू)",
+    "Siksha AcadE's – 60-Day Digital Skills Batch (Mon, 28 Dec से शुरू)",
     'शाम 7:00 – 8:30 PM | बिल्कुल आसान देसी भाषा + 100% प्रैक्टिकल',
     '✅ Computer, Typing, Google Workspace & AI Tools',
     '✅ Canva Design, Video Editing & Local Digital Readiness',
@@ -839,7 +839,7 @@
     } else if (q.includes('math') || q.includes('speed') || q.includes('trick') || q.includes('aptitude')) {
       tip = 'Zero-Formula Speed Math trick: Percentage ko fractions me yaad karein (1/4=25%, 1/8=12.5%, 1/6=16.67%) aur ratio method se questions solve karein. Fri–Sat 6:00 PM IST class aur Sunday Mock Test me zaroor judiye.';
     } else if (q.includes('canva') || q.includes('video') || q.includes('edit') || q.includes('poster') || q.includes('design')) {
-      tip = 'Canva & Video Editing (Digital Skills Batch · 25 Dec): Clean poster ke liye sirf 2 fonts + 3 colors use karein aur 3-sec hook rakhein. 7:00–8:30 PM IST daily live practical session me step-by-step sikhaya jayega.';
+      tip = 'Canva & Video Editing (Digital Skills Batch · Mon, 28 Dec): Clean poster ke liye sirf 2 fonts + 3 colors use karein aur 3-sec hook rakhein. 7:00–8:30 PM IST daily live practical session me step-by-step sikhaya jayega.';
     } else if (q.includes('workspace') || q.includes('typing') || q.includes('ai') || q.includes('chatgpt') || q.includes('prompt') || q.includes('computer')) {
       tip = 'Smart Prompt Formula (ChatGPT / AI Tools): [Role] + [Topic] + [Language/Level] + [Format]. Example: "Act as a Bihar Board teacher, explain Fundamental Rights in simple Hindi with 5 MCQ questions." Daily practice: Typing + Google Docs/Sheets.';
     } else if (q.includes('english') || q.includes('spoken') || q.includes('jam') || q.includes('interview')) {
@@ -1067,12 +1067,27 @@
   const dsPrintBtn = $('#ds-print-syllabus');
   let activeDsWeek = 1; // 0 = show all 60 days
 
-  /* ---------- Dynamic Live Batch Day (25 Dec 2026 = Day 1, IST) ---------- */
+  /* ---------- Verified Profile Form Config ---------- */
+  // Faculty: paste your Google Form viewform URL here once ready (leave '' to route students to the verification inquiry desk).
+  const PROFILE_FORM_URL = '';
+  const dsVerifyFormBtn = $('#ds-verify-form-btn');
+  if (dsVerifyFormBtn) {
+    dsVerifyFormBtn.addEventListener('click', () => {
+      if (PROFILE_FORM_URL && /^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//i.test(PROFILE_FORM_URL)) {
+        window.open(PROFILE_FORM_URL, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      jumpToInquiry('Digital Skills Batch (Dec 2026) — 60-Day Live Online');
+      showToast('Share your details here or on WhatsApp (+91 81023 20911) to verify your profile.');
+    });
+  }
+
+  /* ---------- Dynamic Live Batch Day (Mon, 28 Dec 2026 = Day 1, IST) ---------- */
   function getDigitalSkillsLiveDay() {
     const now = new Date();
     const istDate = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
     const todayMidnight = Date.UTC(istDate.getFullYear(), istDate.getMonth(), istDate.getDate());
-    const startMidnight = Date.UTC(2026, 11, 25); // 25 Dec 2026
+    const startMidnight = Date.UTC(2026, 11, 28); // Mon, 28 Dec 2026
     const diffDays = Math.floor((todayMidnight - startMidnight) / 86400000) + 1;
     if (diffDays < 1) return { state: 'upcoming', day: 1, daysLeft: 1 - diffDays };
     if (diffDays > 60) return { state: 'completed', day: 60 };
@@ -1083,10 +1098,15 @@
   const dsLiveBadge = $('#ds-live-day-badge');
   const annLiveLabel = $('#ann-live-label');
   const annLiveText = $('#ann-live-text');
+  const annLiveCta = $('#ann-live-cta');
   if (liveBatchInfo.state === 'live') {
     if (dsLiveBadge) dsLiveBadge.textContent = `LIVE NOW · DAY ${liveBatchInfo.day} OF 60`;
     if (annLiveLabel) annLiveLabel.textContent = `LIVE · DAY ${liveBatchInfo.day}/60`;
     if (annLiveText) annLiveText.textContent = `Digital Skills Batch (7:00–8:30 PM IST daily) — Day ${liveBatchInfo.day} live today.`;
+    if (annLiveCta) {
+      annLiveCta.textContent = "Open Today's Class →";
+      annLiveCta.setAttribute('href', '#ds-syllabus');
+    }
     I18N.en.annLabel = `LIVE · DAY ${liveBatchInfo.day}/60`;
     I18N.en.annText = `Digital Skills Batch (7:00–8:30 PM IST daily) — Day ${liveBatchInfo.day} live today.`;
     I18N.en.annCta = "Open Today's Class →";
@@ -1094,9 +1114,26 @@
     I18N.hi.annText = `डिजिटल स्किल्स बैच (शाम 7:00–8:30 बजे रोज़) — आज Day ${liveBatchInfo.day} की क्लास।`;
     I18N.hi.annCta = 'आज की क्लास देखें →';
   } else if (liveBatchInfo.state === 'upcoming') {
-    if (dsLiveBadge) dsLiveBadge.textContent = `LAUNCHING · 25 DEC 2026`;
+    const daysWord = liveBatchInfo.daysLeft === 1 ? '1 DAY' : `${liveBatchInfo.daysLeft} DAYS`;
+    if (dsLiveBadge) dsLiveBadge.textContent = `STARTS IN ${daysWord} · MON, 28 DEC`;
+    if (annLiveLabel) annLiveLabel.textContent = `STARTS IN ${daysWord} · 28 DEC`;
+    if (annLiveText) annLiveText.textContent = '60-Day Digital Skills Batch (7:00 PM IST) — Step 1: Verify Profile Form, Step 2: Open Classroom.';
+    if (annLiveCta) {
+      annLiveCta.textContent = 'Verify & Start →';
+      annLiveCta.setAttribute('href', '#ds-onboarding');
+    }
+    I18N.en.annLabel = `STARTS IN ${daysWord} · 28 DEC`;
+    I18N.en.annText = '60-Day Digital Skills Batch (7:00 PM IST) — Step 1: Verify Profile Form, Step 2: Open Classroom.';
+    I18N.en.annCta = 'Verify & Start →';
+    I18N.hi.annLabel = `${liveBatchInfo.daysLeft} दिन बाद शुरू · 28 दिसम्बर`;
+    I18N.hi.annText = '60-Day डिजिटल स्किल्स बैच (शाम 7:00 बजे) — पहले नाम वेरिफ़ाई करें, फिर Classroom खोलें।';
+    I18N.hi.annCta = 'वेरिफ़ाई करें →';
   } else {
     if (dsLiveBadge) dsLiveBadge.textContent = `BATCH COMPLETED · 60 DAYS`;
+    if (annLiveCta) {
+      annLiveCta.textContent = 'Explore Syllabus →';
+      annLiveCta.setAttribute('href', '#ds-syllabus');
+    }
   }
 
   /* ---------- 60-Day Student Progress Tracker (localStorage) ---------- */
@@ -1214,7 +1251,7 @@
   if (dsJumpToday) {
     dsJumpToday.textContent = liveBatchInfo.state === 'live'
       ? `Jump to Today (Day ${liveBatchInfo.day})`
-      : 'Go to Day 1';
+      : 'Preview Day 1';
     dsJumpToday.addEventListener('click', () => {
       jumpToWeekOfDay(liveBatchInfo.day);
       $('#ds-syllabus')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -1,10 +1,10 @@
-/* Siksha Academy — Offline-First Service Worker (v2) */
-const CACHE_NAME = 'siksha-academy-v2';
+/* Siksha Academy — Offline-First Service Worker (v4) */
+const CACHE_NAME = 'siksha-academy-v4';
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=20261228',
+  './app.js?v=20261228',
   './manifest.webmanifest',
   './assets/siksha-logo.webp',
   './assets/hero.webp',
@@ -41,21 +41,27 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML navigations so students always get the latest notices/schedule
-  if (request.mode === 'navigate') {
+  const isCodeOrDoc =
+    request.mode === 'navigate' ||
+    /\.(html|css|js|webmanifest)$/i.test(url.pathname);
+
+  // Network-first for HTML/CSS/JS/manifest so students always get matched, latest UI & schedules
+  if (isCodeOrDoc) {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(request).then((m) => m || caches.match('./index.html')))
+        .catch(() => caches.match(request).then((m) => m || (request.mode === 'navigate' ? caches.match('./index.html') : undefined)))
     );
     return;
   }
 
-  // Stale-while-revalidate for local static assets (fast instant load + background refresh)
+  // Stale-while-revalidate for static images & icons (fast instant load + background refresh)
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
