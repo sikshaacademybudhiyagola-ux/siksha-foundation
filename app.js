@@ -829,7 +829,10 @@
     let tip = 'Aapka sawal badhiya hai! Is topic ko step-by-step aur aasan Hindi/English me samajhne ke liye neeche "Open in ChatGPT" button par click karein — aapka tailored prompt OpenAI ChatGPT me turant khul jayega.';
     let extraAction = '';
 
-    if (q.includes('meet') || q.includes('join') || q.includes('class link') || q.includes('live class')) {
+    if (q.includes('guide') || q.includes('reel') || q.includes('verify') || q.includes('kaise join') || q.includes('how to join') || q.includes('start here')) {
+      tip = '60-Day Digital Skills Batch (Starts Mon, 28 Dec · 7:00 PM IST) join karne ke 2 easy steps:\n1. "1. Verify Profile Form" par click karke apna naam verify karein.\n2. "2. Open Classroom (00 | Start Here)" kholein.\nSecurity Rule: Live Meet link sirf Verified/Green-Listed students ko Classroom ya WhatsApp (+91 81023 20911) par milega.';
+      extraAction = 'meet';
+    } else if (q.includes('meet') || q.includes('join') || q.includes('class link') || q.includes('live class')) {
       tip = 'Google Meet live class join karne ke 3 aasan steps:\n1. Registered Google email se login rakhein.\n2. Class se 5 min pehle (Batch Samarth 5:55 PM / Digital Skills 6:55 PM IST) mic mute karke join karein.\n3. Upar "Join Live Meet" me apna WhatsApp Meet code dalein ya seedha link maangne ke liye button dabayein.';
       extraAction = 'meet';
     } else if (q.includes('bihar') || q.includes('gk') || q.includes('bpsc') || q.includes('ssc') || q.includes('railway')) {
@@ -1082,6 +1085,79 @@
     });
   }
 
+  /* ---------- 15-Sec Student Guide & Reel Tutorial Modal ---------- */
+  const dsOpenGuideBtn = $('#ds-open-guide-btn');
+  const guideStep1Btn = $('#guide-step1-btn');
+  const guideAiBtn = $('#guide-ai-btn');
+  const REEL_PROMPT_TEXT = [
+    'Create a clean, fast-paced, upbeat 15-second vertical 9:16 educational Instagram Reel tutorial for Indian students on a smartphone screen.',
+    'Brand theme: Deep Navy Blue (#0B192C), Emerald Teal (#0D9488), Bright Amber Gold (#FFC107), Poppins + Noto Sans Devanagari.',
+    '0-3s Hook: Smiling student holding smartphone; text: "60-Day Digital Skills Batch - Kaise Join Karein?" with Siksha Academy badge.',
+    '3-6s Step 1: Smooth zoom on Deep Navy onboarding card tapping Emerald Teal button "1. Verify Profile Form".',
+    '6-10s Step 2: Finger taps Bright Gold button "2. Open Classroom (00 | Start Here)".',
+    '10-13s Safety & Help: Shield icon "Live Meet Verified Students Only" + AI Help icon "Doubt? AI Helping Hand & 60-Day Syllabus".',
+    '13-15s End Card: "Mon, 28 Dec • 7:00 PM IST" | WhatsApp: +91 81023 20911 | Instagram: @sikshaacademy__banmankhi.'
+  ].join('\n');
+
+  const REEL_VO_TEXT = [
+    '0-3s: "Siksha AcadE\'s ki Digital Skills Class kaise join karein? Sirf 2 easy steps mein!"',
+    '3-6s: "Step 1: Site kholein aur Verify Profile Form par click karke apna naam verify karein."',
+    '6-10s: "Step 2: Open Classroom par click karein aur 00 | Start Here folder dekhein."',
+    '10-13s: "Verified Live Meet link aapko Classroom ya WhatsApp par hi milega. Doubt ke liye AI Help use karein!"',
+    '13-15s: "Milte hain shaam 7 baje! Help ke liye WhatsApp karein: 8102320911."'
+  ].join('\n');
+
+  const REEL_CAPTION_TEXT = [
+    "🚀 Siksha AcadE's – 60-Day Digital Skills Batch (Starts Mon, 28 Dec • 7:00 PM IST)",
+    'Sirf 2 easy steps mein apni class join karein 👇',
+    '1️⃣ "1. Verify Profile Form" bharein',
+    '2️⃣ "2. Open Classroom (00 | Start Here)" kholein',
+    '🔒 Security Rule: Live Meet link sirf Verified/Green-Listed students ko Classroom ya WhatsApp par milega.',
+    '🌐 https://sikshaacademybudhiyagola-ux.github.io/siksha-foundation/#ds-onboarding',
+    '📞 Helpdesk / WhatsApp: +91 81023 20911',
+    '📸 Instagram: @sikshaacademy__banmankhi',
+    '#SikshaAcademy #Banmankhi #Purnea #DigitalSkills #FreeEducation #ComputerCourse #AITools #BiharStudents'
+  ].join('\n');
+
+  function copyGuideText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast(`${label} copied! Ready to paste.`))
+        .catch(() => showToast(`Unable to copy automatically — please try again.`));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied! Ready to paste.`);
+      } catch {
+        showToast('Copy failed — please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+  }
+
+  if (dsOpenGuideBtn) dsOpenGuideBtn.addEventListener('click', () => openModal('guide-modal-backdrop'));
+  $('#copy-reel-prompt')?.addEventListener('click', () => copyGuideText(REEL_PROMPT_TEXT, '15s AI Reel Prompt'));
+  $('#copy-reel-vo')?.addEventListener('click', () => copyGuideText(REEL_VO_TEXT, 'Voiceover Script'));
+  $('#copy-reel-caption')?.addEventListener('click', () => copyGuideText(REEL_CAPTION_TEXT, 'Caption & Hashtags'));
+  if (guideStep1Btn) {
+    guideStep1Btn.addEventListener('click', () => {
+      closeModal('guide-modal-backdrop');
+      dsVerifyFormBtn?.click();
+    });
+  }
+  if (guideAiBtn) {
+    guideAiBtn.addEventListener('click', () => {
+      closeModal('guide-modal-backdrop');
+      toggleAiDrawer(true);
+    });
+  }
+
   /* ---------- Dynamic Live Batch Day (Mon, 28 Dec 2026 = Day 1, IST) ---------- */
   function getDigitalSkillsLiveDay() {
     const now = new Date();
@@ -1304,6 +1380,7 @@
   const cmdResults = $('#cmd-results');
 
   const CMD_ITEMS = [
+    { title: '15s Student Guide & Reel Kit', sub: '2-step onboarding + copyable Reel prompt & voiceover', kind: 'Action', run: () => openModal('guide-modal-backdrop') },
     { title: 'Join Live Google Meet', sub: 'Enter class code or open WhatsApp for today’s link', kind: 'Action', run: () => openClassroomModal('digitalSkills') },
     { title: 'Open Google Classroom', sub: 'classroom.google.com/h/tv — assignments & updates', kind: 'Link', href: 'https://classroom.google.com/h/tv', ext: true },
     { title: 'OpenAI Student Helping Hand', sub: 'Ask doubts in Hindi/English & launch ChatGPT tutor', kind: 'Action', run: () => toggleAiDrawer(true) },

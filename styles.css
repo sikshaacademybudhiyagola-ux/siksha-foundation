@@ -3953,7 +3953,122 @@ h1, h2, h3, h4 {
     flex-direction: column;
   }
   .ds-btn-onboard-teal,
-  .ds-btn-onboard-gold {
+  .ds-btn-onboard-gold,
+  .ds-btn-onboard-ghost {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   15-Sec Student Guide & Reel Tutorial Modal
+   ========================================================================== */
+.ds-btn-onboard-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.ds-btn-onboard-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffc107;
+  color: #ffc107;
+}
+
+.guide-timeline {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.guide-step {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.guide-step__time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0b192c;
+  background: #fde68a;
+  border-radius: 999px;
+  padding: 4px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.guide-step strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #0b192c;
+  margin-bottom: 2px;
+}
+
+.guide-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+.guide-copy-box {
+  background: #0b192c;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 193, 7, 0.25);
+}
+
+.guide-copy-box__title {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffc107;
+}
+
+.guide-copy-box p {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: #cbd5e1;
+}
+
+.guide-copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 600px) {
+  .guide-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .guide-step__time {
+    justify-self: start;
+  }
+  .guide-copy-actions .btn,
+  .guide-shortcuts .btn {
     width: 100%;
     text-align: center;
   }
