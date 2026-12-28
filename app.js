@@ -1165,8 +1165,15 @@
     const todayMidnight = Date.UTC(istDate.getFullYear(), istDate.getMonth(), istDate.getDate());
     const startMidnight = Date.UTC(2026, 11, 28); // Mon, 28 Dec 2026
     const diffDays = Math.floor((todayMidnight - startMidnight) / 86400000) + 1;
+    const mins = istDate.getHours() * 60 + istDate.getMinutes();
     if (diffDays < 1) return { state: 'upcoming', day: 1, daysLeft: 1 - diffDays };
     if (diffDays > 60) return { state: 'completed', day: 60 };
+    if (mins > 20 * 60 + 30 && diffDays < 60) {
+      const nextDate = new Date(todayMidnight + 86400000);
+      const nextLabel = nextDate.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+      const nextHiDate = nextDate.toLocaleDateString('hi-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+      return { state: 'afterClass', day: diffDays, nextDay: diffDays + 1, nextLabel, nextHiDate };
+    }
     return { state: 'live', day: diffDays };
   }
 
@@ -1175,7 +1182,22 @@
   const annLiveLabel = $('#ann-live-label');
   const annLiveText = $('#ann-live-text');
   const annLiveCta = $('#ann-live-cta');
-  if (liveBatchInfo.state === 'live') {
+  if (liveBatchInfo.state === 'afterClass') {
+    const nextLbl = liveBatchInfo.nextLabel;
+    if (dsLiveBadge) dsLiveBadge.textContent = `DAY ${liveBatchInfo.day} DONE · NEXT: DAY ${liveBatchInfo.nextDay} · ${nextLbl.toUpperCase()}`;
+    if (annLiveLabel) annLiveLabel.textContent = `NEXT: DAY ${liveBatchInfo.nextDay} · ${nextLbl.toUpperCase()}`;
+    if (annLiveText) annLiveText.textContent = `Day ${liveBatchInfo.day} complete! Next live class (${nextLbl} · 7:00–8:30 PM IST).`;
+    if (annLiveCta) {
+      annLiveCta.textContent = `Preview Day ${liveBatchInfo.nextDay} →`;
+      annLiveCta.setAttribute('href', '#ds-syllabus');
+    }
+    I18N.en.annLabel = `NEXT: DAY ${liveBatchInfo.nextDay} · ${nextLbl.toUpperCase()}`;
+    I18N.en.annText = `Day ${liveBatchInfo.day} complete! Next live class (${nextLbl} · 7:00–8:30 PM IST).`;
+    I18N.en.annCta = `Preview Day ${liveBatchInfo.nextDay} →`;
+    I18N.hi.annLabel = `अगली क्लास: Day ${liveBatchInfo.nextDay} · ${liveBatchInfo.nextHiDate}`;
+    I18N.hi.annText = `Day ${liveBatchInfo.day} पूरा! अगली लाइव क्लास शाम 7:00 बजे (6:55 PM पर जुड़ें)।`;
+    I18N.hi.annCta = `Day ${liveBatchInfo.nextDay} देखें →`;
+  } else if (liveBatchInfo.state === 'live') {
     if (dsLiveBadge) dsLiveBadge.textContent = `LIVE NOW · DAY ${liveBatchInfo.day} OF 60`;
     if (annLiveLabel) annLiveLabel.textContent = `LIVE · DAY ${liveBatchInfo.day}/60`;
     if (annLiveText) annLiveText.textContent = `Digital Skills Batch (7:00–8:30 PM IST daily) — Day ${liveBatchInfo.day} live today.`;
@@ -1325,11 +1347,14 @@
   }
 
   if (dsJumpToday) {
-    dsJumpToday.textContent = liveBatchInfo.state === 'live'
+    const targetDay = liveBatchInfo.state === 'afterClass' ? liveBatchInfo.nextDay : liveBatchInfo.day;
+    dsJumpToday.textContent = liveBatchInfo.state === 'afterClass'
+      ? `Preview Day ${liveBatchInfo.nextDay}`
+      : liveBatchInfo.state === 'live'
       ? `Jump to Today (Day ${liveBatchInfo.day})`
       : 'Preview Day 1';
     dsJumpToday.addEventListener('click', () => {
-      jumpToWeekOfDay(liveBatchInfo.day);
+      jumpToWeekOfDay(targetDay);
       $('#ds-syllabus')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }

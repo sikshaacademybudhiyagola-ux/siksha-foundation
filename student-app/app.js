@@ -253,6 +253,11 @@
     if (dayNum < 1) return { state: 'upcoming', day: 1, daysLeft: 1 - dayNum, mins, lobbyStart, classEnd, ist };
     if (dayNum > 60) return { state: 'completed', day: 60, mins, lobbyStart, classEnd, ist };
     const isLiveNow = mins >= lobbyStart && mins <= classEnd;
+    if (mins > classEnd && dayNum < 60) {
+      const nextDate = new Date(todayMid + 86400000);
+      const nextLabel = nextDate.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+      return { state: 'afterClass', day: dayNum, nextDay: dayNum + 1, nextLabel, mins, lobbyStart, classEnd, ist };
+    }
     return { state: isLiveNow ? 'liveNow' : 'active', day: dayNum, mins, lobbyStart, classEnd, ist };
   }
 
@@ -280,6 +285,14 @@
       if (cdLabel) cdLabel.textContent = 'Session Ends In';
       const endSec = info.classEnd * 60 - (ist.getHours() * 3600 + ist.getMinutes() * 60 + ist.getSeconds());
       if (cdVal) cdVal.textContent = `${pad(Math.max(0, endSec) / 3600)}:${pad((Math.max(0, endSec) % 3600) / 60)}:${pad(Math.max(0, endSec) % 60)}`;
+    } else if (info.state === 'afterClass') {
+      if (chip) { chip.textContent = `DAY ${info.day} DONE · NEXT: DAY ${info.nextDay}`; chip.classList.remove('is-live'); }
+      if (headline) headline.textContent = lang === 'hi' ? `अगली: Day ${info.nextDay} · ${info.nextLabel} · 7:00 PM` : `Next: Day ${info.nextDay} · ${info.nextLabel} · 7:00 PM IST`;
+      const targetSec = (CFG.batchStartHourIst || 19) * 3600;
+      const curSec = ist.getHours() * 3600 + ist.getMinutes() * 60 + ist.getSeconds();
+      const diff = 86400 - curSec + targetSec;
+      if (cdLabel) cdLabel.textContent = `Day ${info.nextDay} In`;
+      if (cdVal) cdVal.textContent = `${pad(diff / 3600)}:${pad((diff % 3600) / 60)}:${pad(diff % 60)}`;
     } else if (info.state === 'upcoming') {
       if (chip) { chip.textContent = `STARTS IN ${info.daysLeft}D · 28 DEC`; chip.classList.remove('is-live'); }
       if (headline) headline.textContent = 'Mon, 28 Dec · 7:00 PM IST';
@@ -300,12 +313,14 @@
       if (cdVal) cdVal.textContent = 'Done';
     }
 
-    renderTodayLesson(info.day);
+    renderTodayLesson(info.state === 'afterClass' ? info.nextDay : info.day, info.state === 'afterClass');
   }
 
   let currentTodayDay = 1;
-  function renderTodayLesson(dayNum) {
+  let currentIsPreview = false;
+  function renderTodayLesson(dayNum, isPreview = false) {
     currentTodayDay = dayNum;
+    currentIsPreview = isPreview;
     const item = findDayInfo(dayNum);
     const eyebrow = $('#today-day-eyebrow');
     const topic = $('#today-topic-text');
@@ -313,7 +328,7 @@
     const btn = $('#today-complete-btn');
     const btnTxt = $('#today-complete-text');
 
-    if (eyebrow) eyebrow.textContent = `Day ${item.day} of 60 · Week ${item.week.week}${item.tag ? ' · ' + item.tag : ''}`;
+    if (eyebrow) eyebrow.textContent = `${isPreview ? 'NEXT CLASS · ' : ''}Day ${item.day} of 60 · Week ${item.week.week}${item.tag ? ' · ' + item.tag : ''}`;
     if (topic) topic.textContent = item.topic;
     if (motto) motto.textContent = item.week.motto ? `“${item.week.motto}”` : '';
 
@@ -339,7 +354,7 @@
         ? `${doneCount} / 60 दिन पूरे (${pct}% · आपके फोन में सेव)`
         : `${doneCount} / 60 days completed (${pct}% · saved on device)`;
     }
-    renderTodayLesson(currentTodayDay);
+    renderTodayLesson(currentTodayDay, currentIsPreview);
   }
 
   $('#today-complete-btn')?.addEventListener('click', () => {
