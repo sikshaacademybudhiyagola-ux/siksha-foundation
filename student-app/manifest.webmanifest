@@ -1,0 +1,50 @@
+{
+  "name": "Siksha Student App — Siksha AcadE's",
+  "short_name": "Siksha App",
+  "description": "Daily student companion for the 60-Day Digital Skills Batch & Batch Samarth — Live Meet, Google Classroom, 60-Day Tracker, Study Vault & AI Helping Hand.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
+  "lang": "en-IN",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "../assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's Class",
+      "short_name": "Today",
+      "description": "Check today's Day 1–60 topic and countdown",
+      "url": "./#home",
+      "icons": [{ "src": "../assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Live Class & Meet",
+      "short_name": "Live Class",
+      "description": "Pre-class checklist, Classroom & Meet launcher",
+      "url": "./#class",
+      "icons": [{ "src": "../assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Helping Hand",
+      "short_name": "AI Help",
+      "description": "Ask study doubts in Hindi or English",
+      "url": "./#ai",
+      "icons": [{ "src": "../assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

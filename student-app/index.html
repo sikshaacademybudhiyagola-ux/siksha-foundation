@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B192C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Siksha App" />
+  <meta name="description" content="Siksha Student App — Daily 60-Day Digital Skills tracker, Live Google Meet hub, Classroom shortcut, Study Vault codes, and AI Helping Hand for Banmankhi, Purnea students." />
+  <title>Siksha Student App · Siksha AcadE's</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="app-topbar">
+      <div class="topbar-inner">
+        <a href="#home" class="app-brand" data-nav="home" aria-label="Siksha Student App Home">
+          <img src="../assets/siksha-logo.webp" width="40" height="40" alt="Siksha Academy logo" class="app-brand__logo" />
+          <div class="app-brand__text">
+            <strong>Siksha App</strong>
+            <span id="topbar-sub">Siksha AcadE's &middot; 7 PM IST</span>
+          </div>
+        </a>
+        <div class="topbar-actions">
+          <button type="button" class="pill-btn pill-btn--gold" id="install-app-btn" hidden>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-i18n="installBtn">Install</span>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-switch__btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-switch__btn" data-lang="hi">हिं</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout: Sidebar (desktop) + Active View -->
+    <div class="app-body">
+      <nav class="side-nav" aria-label="App navigation (desktop)">
+        <button type="button" class="side-nav__item is-active" data-nav="home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span data-i18n="navHome">Today</span>
+        </button>
+        <button type="button" class="side-nav__item" data-nav="course">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>
+          <span data-i18n="navCourse">60-Day</span>
+        </button>
+        <button type="button" class="side-nav__item" data-nav="class">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2.5v9L17 14"/></svg>
+          <span data-i18n="navClass">Class</span>
+        </button>
+        <button type="button" class="side-nav__item" data-nav="ai">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6L15 20H9l-.5-4C6.4 14.8 5 12.6 5 10a7 7 0 0 1 7-7Z"/><path d="M9.5 22h5"/></svg>
+          <span data-i18n="navAi">AI Help</span>
+        </button>
+        <button type="button" class="side-nav__item" data-nav="profile">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          <span data-i18n="navProfile">Profile</span>
+        </button>
+        <div class="side-nav__footer">
+          <a href="../" class="side-nav__ext">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="m10 14 11-11"/></svg>
+            <span data-i18n="fullWebsite">Full Website</span>
+          </a>
+        </div>
+      </nav>
+
+      <main class="app-main" id="app-main">
+        <!-- ===================== VIEW 1: HOME (TODAY) ===================== -->
+        <section class="app-view is-active" id="view-home" aria-label="Today's dashboard">
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <div>
+                <span class="status-chip" id="live-status-chip">LIVE BATCH &middot; DAY 1/60</span>
+                <p class="hero-card__greet" id="home-greeting">Namaste, Student!</p>
+                <h1 class="hero-card__title" id="live-headline">Mon, 28 Dec &middot; 7:00 PM IST</h1>
+              </div>
+              <div class="progress-ring" aria-label="60-day completion progress">
+                <svg viewBox="0 0 80 80" width="76" height="76">
+                  <circle cx="40" cy="40" r="33" class="progress-ring__track" />
+                  <circle cx="40" cy="40" r="33" class="progress-ring__fill" id="home-ring-fill" stroke-dasharray="207.35" stroke-dashoffset="207.35" />
+                </svg>
+                <div class="progress-ring__label">
+                  <strong id="home-ring-pct">0%</strong>
+                  <span id="home-ring-days">0/60</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card__timer-row">
+              <div class="ist-clock">
+                <span class="ist-clock__label" data-i18n="istTimeLabel">IST Time</span>
+                <strong id="ist-clock-val">--:--:--</strong>
+              </div>
+              <div class="countdown-box">
+                <span class="ist-clock__label" id="countdown-label">Next Class</span>
+                <strong id="countdown-val">--:--:--</strong>
+              </div>
+            </div>
+            <div class="hero-card__cta-row">
+              <button type="button" class="btn btn--teal" id="home-verify-btn">1. Verify Profile Form</button>
+              <a href="https://classroom.google.com/h/tv" target="_blank" rel="noopener noreferrer" class="btn btn--gold">2. Open Classroom ↗</a>
+            </div>
+            <p class="hero-card__rule devanagari" data-i18n="securityRule">
+              <strong>सुरक्षा नियम:</strong> Live Meet लिंक केवल Verified/Green-Listed छात्रों को Classroom या WhatsApp पर मिलेगा।
+            </p>
+          </div>
+
+          <!-- Quick Action Grid -->
+          <div class="quick-grid" aria-label="Quick actions">
+            <button type="button" class="quick-tile" data-nav="class">
+              <span class="quick-tile__icon quick-tile__icon--teal">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2.5v9L17 14"/></svg>
+              </span>
+              <strong data-i18n="qtMeet">Live Meet</strong>
+              <span data-i18n="qtMeetSub">Join class</span>
+            </button>
+            <a href="https://classroom.google.com/h/tv" target="_blank" rel="noopener noreferrer" class="quick-tile">
+              <span class="quick-tile__icon quick-tile__icon--gold">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+              </span>
+              <strong data-i18n="qtClassroom">Classroom</strong>
+              <span data-i18n="qtClassroomSub">00 | Start Here</span>
+            </a>
+            <button type="button" class="quick-tile" data-nav="ai">
+              <span class="quick-tile__icon quick-tile__icon--navy">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6L15 20H9l-.5-4C6.4 14.8 5 12.6 5 10a7 7 0 0 1 7-7Z"/><path d="M9.5 22h5"/></svg>
+              </span>
+              <strong data-i18n="qtAi">AI Help</strong>
+              <span data-i18n="qtAiSub">Ask doubts</span>
+            </button>
+            <a href="https://wa.me/918102320911?text=Namaste%2C%20I%20need%20help%20with%20Siksha%20Student%20App." target="_blank" rel="noopener noreferrer" class="quick-tile">
+              <span class="quick-tile__icon quick-tile__icon--green">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l1.9-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              </span>
+              <strong data-i18n="qtHelp">WhatsApp</strong>
+              <span>8102320911</span>
+            </a>
+          </div>
+
+          <!-- Today's Class Lesson Card -->
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <span class="eyebrow" id="today-day-eyebrow">Day 1 of 60 &middot; Week 1</span>
+                <h2 class="card__title" data-i18n="todayLessonTitle">Today's Class Topic</h2>
+              </div>
+              <button type="button" class="check-pill" id="today-complete-btn" aria-pressed="false">
+                <span class="check-pill__dot" aria-hidden="true"></span>
+                <span id="today-complete-text">Mark Done</span>
+              </button>
+            </div>
+            <p class="today-topic devanagari" id="today-topic-text">Loading today's lesson…</p>
+            <p class="today-motto devanagari" id="today-motto-text"></p>
+            <div class="card__footer-row">
+              <button type="button" class="text-link" id="today-ask-ai-btn" data-i18n="askAiToday">Practice with AI Tutor →</button>
+              <button type="button" class="text-link" data-nav="course" data-i18n="viewAll60">All 60 Days →</button>
+            </div>
+          </div>
+
+          <!-- Daily 90-Minute Class Formula -->
+          <div class="card">
+            <span class="eyebrow" data-i18n="formulaEyebrow">Daily 90-Minute Class Formula</span>
+            <h2 class="card__title" data-i18n="formulaTitle">7:00 PM – 8:30 PM IST (Easy &amp; Practical)</h2>
+            <div class="formula-grid">
+              <div class="formula-step">
+                <strong>10 min</strong>
+                <span data-i18n="f1">Warm-up &amp; Revision</span>
+              </div>
+              <div class="formula-step">
+                <strong>25 min</strong>
+                <span data-i18n="f2">Easy Live Demo</span>
+              </div>
+              <div class="formula-step formula-step--accent">
+                <strong>45 min</strong>
+                <span data-i18n="f3">Hands-on Practice</span>
+              </div>
+              <div class="formula-step">
+                <strong>10 min</strong>
+                <span data-i18n="f4">Homework &amp; Tip</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Step Install / Quick Share Strip -->
+          <div class="card card--soft" id="home-install-banner">
+            <div class="install-row">
+              <div>
+                <strong data-i18n="installCardTitle">Add Siksha App to Your Phone</strong>
+                <p data-i18n="installCardSub">Opens full-screen like an Android/iPhone app &amp; works offline on slow internet.</p>
+              </div>
+              <button type="button" class="btn btn--navy btn--sm" id="home-install-btn" data-i18n="installCta">How to Install</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 2: 60-DAY COURSE TRACKER ===================== -->
+        <section class="app-view" id="view-course" aria-label="60-Day Digital Skills course tracker">
+          <div class="view-head">
+            <h1 data-i18n="courseTitle">60-Day Course Tracker</h1>
+            <p id="course-progress-summary">0 / 60 days completed (0%)</p>
+          </div>
+
+          <div class="progress-bar-wrap" aria-hidden="true">
+            <div class="progress-bar-fill" id="course-bar-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="search-filter-row">
+            <input type="search" id="course-search" class="app-input" placeholder="Search Day, Canva, Excel, AI, Video…" aria-label="Search 60-day syllabus" />
+            <div class="filter-chips" role="tablist" aria-label="Filter days">
+              <button type="button" class="chip is-active" data-course-filter="all" data-i18n="filterAll">All</button>
+              <button type="button" class="chip" data-course-filter="pending" data-i18n="filterPending">Pending</button>
+              <button type="button" class="chip" data-course-filter="done" data-i18n="filterDone">Done</button>
+            </div>
+          </div>
+
+          <div class="week-scroller" id="app-week-tabs" role="tablist" aria-label="Select week"></div>
+          <div id="app-week-list" class="lesson-list"></div>
+
+          <!-- 100-Mark Evaluation System -->
+          <div class="card">
+            <span class="eyebrow" data-i18n="evalEyebrow">Evaluation System (100 Marks)</span>
+            <h2 class="card__title" data-i18n="evalTitle">How Your Progress Is Scored</h2>
+            <div class="marks-grid">
+              <div class="mark-item"><strong>20</strong><span data-i18n="m1">Daily Attendance &amp; Practice</span></div>
+              <div class="mark-item"><strong>30</strong><span data-i18n="m2">Weekly Mini Projects</span></div>
+              <div class="mark-item"><strong>30</strong><span data-i18n="m3">Final Live Client Project</span></div>
+              <div class="mark-item"><strong>20</strong><span data-i18n="m4">Practical Test + Presentation</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 3: LIVE CLASS & VAULT ===================== -->
+        <section class="app-view" id="view-class" aria-label="Live Classroom and Study Vault">
+          <div class="view-head">
+            <h1 data-i18n="classTitle">Live Class &amp; Vault</h1>
+            <p data-i18n="classSub">Meet launcher, pre-class rules &amp; Drive file codes</p>
+          </div>
+
+          <div class="card">
+            <div class="segmented" role="tablist" aria-label="Select batch">
+              <button type="button" class="segmented__btn is-active" data-batch-tab="digitalSkills">Digital Skills (7–8:30 PM)</button>
+              <button type="button" class="segmented__btn" data-batch-tab="samarth">Batch Samarth (6–7:15 PM)</button>
+            </div>
+            <p class="hint-text" id="app-meet-status">Verified/Green-Listed students receive the Live Meet link in Classroom or WhatsApp.</p>
+            <div class="meet-input-row">
+              <input type="text" id="app-meet-input" class="app-input" placeholder="Paste Meet link or code (e.g. abc-defg-hij)" aria-label="Google Meet code or URL" />
+              <button type="button" class="btn btn--teal" id="app-meet-launch">Join Meet ↗</button>
+            </div>
+            <div class="btn-row">
+              <a href="https://classroom.google.com/h/tv" target="_blank" rel="noopener noreferrer" class="btn btn--gold btn--sm">Open Classroom ↗</a>
+              <a id="app-meet-wa" href="https://wa.me/918102320911" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Get Link on WhatsApp ↗</a>
+              <a href="tel:+918102320911" class="btn btn--outline btn--sm">Call Desk</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <span class="eyebrow" data-i18n="readyEyebrow">Pre-Class Checklist</span>
+                <h2 class="card__title" data-i18n="readyTitle">5 Rules Before You Join</h2>
+              </div>
+              <span class="badge-soft" id="app-ready-count">0/5</span>
+            </div>
+            <div class="app-checklist" id="app-checklist">
+              <label class="app-check"><input type="checkbox" class="app-ready-cb" /><span><strong>1. Signed In Early</strong> — Registered Google account, 5 min before class.</span></label>
+              <label class="app-check"><input type="checkbox" class="app-ready-cb" /><span><strong>2. Mic Muted</strong> — Unmute only when teacher calls your name.</span></label>
+              <label class="app-check"><input type="checkbox" class="app-ready-cb" /><span><strong>3. Study Chat Only</strong> — Ask doubts politely in live chat.</span></label>
+              <label class="app-check"><input type="checkbox" class="app-ready-cb" /><span><strong>4. Notebook &amp; Pen</strong> — Sit in a quiet spot and take quick notes.</span></label>
+              <label class="app-check"><input type="checkbox" class="app-ready-cb" /><span><strong>5. Vault Revision</strong> — Save Drive codes &amp; finish daily 1-task homework.</span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <span class="eyebrow">15-Sec Quick Guide</span>
+                <h2 class="card__title devanagari">Class Kaise Join Karein?</h2>
+              </div>
+              <button type="button" class="btn btn--navy btn--sm" id="copy-student-guide-btn">Copy Guide</button>
+            </div>
+            <ol class="simple-steps devanagari">
+              <li><strong>Step 1:</strong> Verify Profile Form se apna naam aur number confirm karein.</li>
+              <li><strong>Step 2:</strong> Classroom (<code>00 | Start Here</code>) khol kar welcome instructions padhein.</li>
+              <li><strong>Step 3:</strong> Live Meet link sirf Verified/Green-Listed students ko Classroom ya WhatsApp par milega.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <span class="eyebrow">Study Vault</span>
+                <h2 class="card__title" data-i18n="vaultTitle">Quick Notes &amp; Drive Codes</h2>
+              </div>
+            </div>
+            <input type="search" id="app-vault-search" class="app-input" placeholder="Search notes, Bihar GK, Canva, Tally…" aria-label="Search study vault" />
+            <div class="vault-list" id="app-vault-list"></div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 4: AI HELPING HAND ===================== -->
+        <section class="app-view app-view--chat" id="view-ai" aria-label="Siksha AI Helping Hand">
+          <div class="chat-card">
+            <div class="chat-header">
+              <img src="../assets/siksha-logo.webp" width="38" height="38" alt="Siksha AI" class="chat-header__logo" />
+              <div>
+                <h1>Siksha AI Helping Hand</h1>
+                <span>Instant bilingual guide + ChatGPT tutor</span>
+              </div>
+              <button type="button" class="icon-btn" id="ai-clear-btn" aria-label="Clear chat" title="Clear chat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>
+
+            <div class="chat-chips" id="app-ai-chips">
+              <button type="button" class="chip" data-ask="Class kaise join karein?">Kaise join karein?</button>
+              <button type="button" class="chip" data-ask="Canva poster design tip">Canva tips</button>
+              <button type="button" class="chip" data-ask="ChatGPT prompt kaise likhein?">AI prompts</button>
+              <button type="button" class="chip" data-ask="Video editing tips for Reels">Video editing</button>
+              <button type="button" class="chip" data-ask="Bihar GK study plan">Bihar GK</button>
+              <button type="button" class="chip" data-ask="Spoken English daily practice">Spoken English</button>
+            </div>
+
+            <div class="chat-messages" id="app-ai-messages" aria-live="polite"></div>
+
+            <form class="chat-form" id="app-ai-form">
+              <input type="text" id="app-ai-input" class="app-input" placeholder="Ask in Hindi or English…" autocomplete="off" aria-label="Ask AI Helping Hand" />
+              <button type="submit" class="btn btn--teal">Ask</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===================== VIEW 5: PROFILE & SETTINGS ===================== -->
+        <section class="app-view" id="view-profile" aria-label="Student profile and settings">
+          <div class="view-head">
+            <h1 data-i18n="profileTitle">My Student Profile</h1>
+            <p data-i18n="profileSub">Saved safely on your phone only (no password needed)</p>
+          </div>
+
+          <div class="card">
+            <div class="profile-summary">
+              <img src="../assets/siksha-logo.webp" width="54" height="54" alt="Siksha Academy Seal" class="profile-summary__logo" />
+              <div>
+                <strong id="profile-display-name">Student (Guest Mode)</strong>
+                <span id="profile-display-meta">Digital Skills Batch &middot; Banmankhi, Purnia</span>
+              </div>
+            </div>
+            <form id="profile-form" class="profile-form">
+              <label class="field">
+                <span data-i18n="fldName">Full Name</span>
+                <input type="text" id="prof-name" class="app-input" placeholder="e.g. Rahul Kumar" />
+              </label>
+              <label class="field">
+                <span data-i18n="fldPhone">WhatsApp Number</span>
+                <input type="tel" id="prof-phone" class="app-input" placeholder="10-digit mobile number" />
+              </label>
+              <label class="field">
+                <span data-i18n="fldVillage">Village / City</span>
+                <input type="text" id="prof-village" class="app-input" placeholder="e.g. Banmankhi, Purnia" />
+              </label>
+              <label class="field">
+                <span data-i18n="fldBatch">Batch</span>
+                <select id="prof-batch" class="app-input">
+                  <option value="Digital Skills Batch (60-Day · 7:00 PM)">Digital Skills Batch (60-Day · 7:00 PM)</option>
+                  <option value="Batch Samarth (BSEB Arts · 6:00 PM)">Batch Samarth (BSEB Arts · 6:00 PM)</option>
+                  <option value="Govt. Exams & Speed Math">Govt. Exams &amp; Speed Math</option>
+                  <option value="Spoken English & Life Skills">Spoken English &amp; Life Skills</option>
+                </select>
+              </label>
+              <div class="btn-row">
+                <button type="submit" class="btn btn--teal" data-i18n="saveProfile">Save Profile</button>
+                <button type="button" class="btn btn--gold" id="share-progress-btn" data-i18n="shareProgress">Share on WhatsApp</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title" style="margin-bottom: 10px;" data-i18n="appControlsTitle">App &amp; Progress Tools</h2>
+            <div class="action-list">
+              <button type="button" class="action-item" id="profile-install-btn">
+                <span><strong>Install Student App</strong><small>Android Chrome / iPhone Safari Home Screen</small></span>
+                <span>→</span>
+              </button>
+              <button type="button" class="action-item" id="profile-copy-report">
+                <span><strong>Copy Progress Report</strong><small>Send your completed days to mentor/teacher</small></span>
+                <span>Copy</span>
+              </button>
+              <button type="button" class="action-item action-item--danger" id="profile-reset-btn">
+                <span><strong>Reset 60-Day Checklist</strong><small id="reset-hint">Tap twice to confirm reset</small></span>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card__title" style="margin-bottom: 10px;" data-i18n="officialLinks">Official Links</h2>
+            <div class="link-pills">
+              <a href="tel:+918102320911" class="link-pill">📞 +91 81023 20911</a>
+              <a href="https://wa.me/918102320911" target="_blank" rel="noopener noreferrer" class="link-pill">💬 WhatsApp Helpdesk ↗</a>
+              <a href="https://classroom.google.com/h/tv" target="_blank" rel="noopener noreferrer" class="link-pill">🎓 Google Classroom ↗</a>
+              <a href="https://www.instagram.com/sikshaacademy__banmankhi/" target="_blank" rel="noopener noreferrer" class="link-pill">📸 @sikshaacademy__banmankhi ↗</a>
+              <a href="https://www.youtube.com/@SIKSHAACADEMYBUDHIYAGOLA" target="_blank" rel="noopener noreferrer" class="link-pill">▶ YouTube Channel ↗</a>
+              <a href="../" class="link-pill">🌐 Full Website</a>
+            </div>
+            <p class="legal-line">Siksha AcadE's &middot; Purnea Aanchal Foundation Group &amp; Siksha Foundation<br />Digital Partner: Wizard Tech Computers (Banmankhi Hub)</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation Bar (Mobile) -->
+    <nav class="bottom-nav" aria-label="Primary app navigation">
+      <button type="button" class="bottom-nav__item is-active" data-nav="home">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span data-i18n="navHome">Today</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="course">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>
+        <span data-i18n="navCourse">60-Day</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="class">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2.5v9L17 14"/></svg>
+        <span data-i18n="navClass">Class</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="ai">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6L15 20H9l-.5-4C6.4 14.8 5 12.6 5 10a7 7 0 0 1 7-7Z"/><path d="M9.5 22h5"/></svg>
+        <span data-i18n="navAi">AI Help</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-nav="profile">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+        <span data-i18n="navProfile">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Install Guide Sheet / Modal -->
+  <div class="sheet-backdrop" id="install-sheet" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
+      <div class="sheet__head">
+        <h3 id="install-sheet-title">Install Siksha Student App</h3>
+        <button type="button" class="icon-btn" id="close-install-sheet" aria-label="Close">&times;</button>
+      </div>
+      <div class="sheet__body">
+        <div class="install-platform">
+          <strong>Android (Chrome / Edge)</strong>
+          <p>Tap menu <strong>⋮</strong> (top right) → <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>. App icon will appear directly on your phone!</p>
+        </div>
+        <div class="install-platform">
+          <strong>iPhone / iPad (Safari)</strong>
+          <p>Tap Share icon <strong>□↑</strong> (bottom bar) → <strong>"Add to Home Screen"</strong> → <strong>"Add"</strong>.</p>
+        </div>
+        <button type="button" class="btn btn--gold" id="sheet-trigger-install" hidden style="width:100%;">Install Now (One Tap)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>

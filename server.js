@@ -41,10 +41,21 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let targetRel = urlPath === '/' ? '/index.html' : urlPath;
+  if (urlPath === '/student-app') {
+    res.writeHead(301, { Location: '/student-app/' });
+    res.end();
+    return;
+  }
+
+  let targetRel = urlPath === '/'
+    ? '/index.html'
+    : urlPath === '/student-app/'
+    ? '/student-app/index.html'
+    : urlPath;
 
   const isAsset = targetRel.startsWith('/assets/') && !targetRel.includes('..');
-  if (!ALLOWED_STATIC.has(targetRel) && !isAsset) {
+  const isStudentApp = targetRel.startsWith('/student-app/') && !targetRel.includes('..');
+  if (!ALLOWED_STATIC.has(targetRel) && !isAsset && !isStudentApp) {
     if (!path.extname(targetRel)) {
       targetRel = '/index.html';
     } else {

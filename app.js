@@ -1380,6 +1380,7 @@
   const cmdResults = $('#cmd-results');
 
   const CMD_ITEMS = [
+    { title: 'Siksha Student App (Installable PWA)', sub: 'Mobile app: Today, 60-Day tracker, Meet, AI Help & Profile', kind: 'App', href: 'student-app/' },
     { title: '15s Student Guide & Reel Kit', sub: '2-step onboarding + copyable Reel prompt & voiceover', kind: 'Action', run: () => openModal('guide-modal-backdrop') },
     { title: 'Join Live Google Meet', sub: 'Enter class code or open WhatsApp for today’s link', kind: 'Action', run: () => openClassroomModal('digitalSkills') },
     { title: 'Open Google Classroom', sub: 'classroom.google.com/h/tv — assignments & updates', kind: 'Link', href: 'https://classroom.google.com/h/tv', ext: true },
