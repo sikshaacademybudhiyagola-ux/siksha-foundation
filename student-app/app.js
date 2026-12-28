@@ -553,7 +553,10 @@
           <strong>${it.title}</strong>
           <span>${it.code}</span>
         </div>
-        <button type="button" class="btn btn--outline btn--sm" data-copy-code="${it.code}">Copy</button>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          ${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="btn btn--teal btn--sm">PDF ↗</a>` : ''}
+          <button type="button" class="btn btn--outline btn--sm" data-copy-code="${it.code}">Copy</button>
+        </div>
       </div>
     `).join('');
     $$('[data-copy-code]', list).forEach((b) => {
@@ -577,7 +580,9 @@
   function buildAiReply(question) {
     const q = question.toLowerCase();
     let tip = 'Bahut accha sawal hai! Is topic ko step-by-step aur aasaan Hindi/English me samajhne ke liye neeche "Open in ChatGPT ↗" par click karein — tailored prompt seedha khul jayega.';
-    if (q.includes('join') || q.includes('verify') || q.includes('meet') || q.includes('guide') || q.includes('start here')) {
+    if (q.includes('day 1') || q.includes('day 01') || q.includes('ipo') || q.includes('input') || q.includes('output') || q.includes('cpu') || q.includes('homework') || q.includes('notes')) {
+      tip = 'Day 01 Notes (Introduction to Computer & Digital World):\n• Computer = Electronic machine jo Data ko Process karke Information deta hai.\n• IPO Cycle: Input (Keyboard/Mouse) → Process (CPU) → Output (Monitor/Printer).\n• Practical: Calculator (25+25=50) & Notepad me apna naam likhna.\n• Home tab par Day 01 ka 6-page PDF & 5-Q Quiz ready hai!';
+    } else if (q.includes('join') || q.includes('verify') || q.includes('meet') || q.includes('guide') || q.includes('start here')) {
       tip = 'Class join karne ke 2 easy steps:\n1. Home tab se "1. Verify Profile Form" par tap karein.\n2. "2. Open Classroom (00 | Start Here)" kholein.\nSecurity Rule: Live Meet link sirf Verified/Green-Listed students ko Classroom ya WhatsApp (+91 81023 20911) par milega.';
     } else if (q.includes('canva') || q.includes('poster') || q.includes('design')) {
       tip = 'Canva Design Tip:\n• Ek poster me sirf 2 fonts + 3 colors use karein.\n• Clear headline + whitespace rakhein.\n• Local dukaan/coaching ke liye WhatsApp number bada rakhein.\nPractice: Week 3–4 (Day 15–28)!';
@@ -781,6 +786,73 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
+
+
+  /* ---------- Day 01 Interactive 5-Q Quiz ---------- */
+  const DAY1_QUIZ = [
+    { q: '1. Computer किस प्रकार की Machine है?', opts: ['Electronic Machine', 'Washing Machine', 'खिलौना'], ans: 0 },
+    { q: '2. Computer का Brain किसे कहते हैं?', opts: ['Mouse', 'CPU', 'Monitor'], ans: 1 },
+    { q: '3. IPO का पूरा नाम क्या है?', opts: ['Input Process Output', 'Internet Power Online', 'Input Print Office'], ans: 0 },
+    { q: '4. Typing करने के लिए क्या उपयोग होता है?', opts: ['Speaker', 'Monitor', 'Keyboard'], ans: 2 },
+    { q: '5. Output दिखाने वाला Device कौन है?', opts: ['Monitor', 'Mouse', 'Keyboard'], ans: 0 }
+  ];
+
+  const quizSheet = $('#quiz-sheet');
+  const quizWrap = $('#quiz-questions');
+  function renderDay1Quiz() {
+    if (!quizWrap) return;
+    quizWrap.innerHTML = DAY1_QUIZ.map((item, idx) => `
+      <div class="quiz-q devanagari" data-qidx="${idx}">
+        <p>${item.q}</p>
+        <div class="quiz-opts">
+          ${item.opts.map((opt, oi) => `
+            <label class="quiz-opt"><input type="radio" name="d1q${idx}" value="${oi}" /><span>${String.fromCharCode(65 + oi)}. ${opt}</span></label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+  renderDay1Quiz();
+
+  $('#open-day1-quiz-btn')?.addEventListener('click', () => {
+    quizSheet?.classList.add('is-open');
+    quizSheet?.setAttribute('aria-hidden', 'false');
+  });
+  $('#close-quiz-sheet')?.addEventListener('click', () => {
+    quizSheet?.classList.remove('is-open');
+    quizSheet?.setAttribute('aria-hidden', 'true');
+  });
+  quizSheet?.addEventListener('click', (e) => {
+    if (e.target === quizSheet) {
+      quizSheet.classList.remove('is-open');
+      quizSheet.setAttribute('aria-hidden', 'true');
+    }
+  });
+  $('#quiz-submit-btn')?.addEventListener('click', () => {
+    let score = 0;
+    let answered = 0;
+    DAY1_QUIZ.forEach((item, idx) => {
+      const box = quizWrap?.querySelector(`[data-qidx="${idx}"]`);
+      const sel = quizWrap?.querySelector(`input[name="d1q${idx}"]:checked`);
+      box?.classList.remove('is-correct', 'is-wrong');
+      if (!sel) return;
+      answered += 1;
+      if (Number(sel.value) === item.ans) {
+        score += 1;
+        box?.classList.add('is-correct');
+      } else {
+        box?.classList.add('is-wrong');
+      }
+    });
+    const out = $('#quiz-score-text');
+    if (answered < DAY1_QUIZ.length) {
+      if (out) out.textContent = `Answered ${answered}/5 — Score so far: ${score}/5`;
+      showToast('Please answer all 5 questions!');
+    } else {
+      if (out) out.textContent = score === 5 ? 'Shabash! 5 / 5 Perfect Score! 🎉' : `Your Score: ${score} / 5 — Revise Day 01 PDF!`;
+      showToast(`Quiz complete: ${score}/5!`);
+    }
+  });
 
   /* ---------- Boot ---------- */
   renderProfileHeader();

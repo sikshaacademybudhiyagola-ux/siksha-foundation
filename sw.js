@@ -1,10 +1,10 @@
 /* Siksha Academy — Offline-First Service Worker (v5) */
-const CACHE_NAME = 'siksha-academy-v7';
+const CACHE_NAME = 'siksha-academy-v8';
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './styles.css?v=20261229',
-  './app.js?v=20261229',
+  './styles.css?v=20261229b',
+  './app.js?v=20261229b',
   './manifest.webmanifest',
   './assets/siksha-logo.webp',
   './assets/hero.webp',

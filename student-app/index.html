@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
@@ -162,6 +162,23 @@
             <div class="card__footer-row">
               <button type="button" class="text-link" id="today-ask-ai-btn" data-i18n="askAiToday">Practice with AI Tutor →</button>
               <button type="button" class="text-link" data-nav="course" data-i18n="viewAll60">All 60 Days →</button>
+            </div>
+          </div>
+
+          <!-- Day 01 Published Notes & 5-Q Quiz Card -->
+          <div class="card card--day1" id="app-day1-card">
+            <div class="card__head">
+              <div>
+                <span class="eyebrow">Day 01 Notes &middot; 6-Page PDF</span>
+                <h2 class="card__title">Introduction to Computer &amp; Digital World</h2>
+              </div>
+              <span class="badge-soft">224 KB</span>
+            </div>
+            <p class="today-motto devanagari" style="margin:0 0 12px;">IPO Cycle (<code>Input → Process → Output</code>), Smart Devices, Input/Output Parts, Calculator &amp; Notepad Practicals, 5-Q Quiz &amp; Homework.</p>
+            <div class="btn-row">
+              <a href="../assets/notes/Siksha_Academy_Day_01_Student_Notes.pdf" download="Siksha_Academy_Day_01_Student_Notes.pdf" class="btn btn--gold btn--sm">Download PDF ↓</a>
+              <a href="../assets/notes/Siksha_Academy_Day_01_Student_Notes.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--teal btn--sm">Open PDF ↗</a>
+              <button type="button" class="btn btn--navy btn--sm" id="open-day1-quiz-btn">Start 5-Q Quiz</button>
             </div>
           </div>
 
@@ -461,9 +478,37 @@
     </div>
   </div>
 
+    <!-- Day 01 Self-Check Quiz & Homework Sheet -->
+  <div class="sheet-backdrop" id="quiz-sheet" aria-hidden="true">
+    <div class="sheet sheet--tall" role="dialog" aria-modal="true" aria-labelledby="quiz-sheet-title">
+      <div class="sheet__head">
+        <h3 id="quiz-sheet-title">Day 01 Quiz &amp; Homework (5 Qs)</h3>
+        <button type="button" class="icon-btn" id="close-quiz-sheet" aria-label="Close">&times;</button>
+      </div>
+      <div class="sheet__body sheet__body--scroll">
+        <div id="quiz-questions" class="quiz-list"></div>
+        <div class="quiz-footer">
+          <strong id="quiz-score-text">Answer all 5 questions to check your score!</strong>
+          <button type="button" class="btn btn--teal btn--sm" id="quiz-submit-btn">Check Score</button>
+        </div>
+        <div class="hw-box devanagari">
+          <strong>📝 आज का Homework (Day 01):</strong>
+          <ol>
+            <li>Computer की Definition अपनी भाषा में लिखें।</li>
+            <li>IPO Cycle का साफ Diagram बनाएं।</li>
+            <li>Computer के पाँच उपयोग लिखें।</li>
+            <li>पाँच Input Devices और पाँच Output Devices के नाम लिखें।</li>
+            <li>अपने आसपास इस्तेमाल होने वाले पाँच digital devices की सूची बनाएं।</li>
+          </ol>
+        </div>
+        <a href="../assets/notes/Siksha_Academy_Day_01_Student_Notes.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--gold" style="width:100%;">Open Full 6-Page PDF Notes ↗</a>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="data.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

@@ -31,6 +31,7 @@ window.SIKSHA_APP_CONFIG = {
     }
   },
   vault: [
+    { title: 'Day 01 Notes — Introduction to Computer & Digital World (6-Page PDF)', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'PDF Notes + Quiz', code: '2026-12-28_Day01_Intro-Computer_Notes', url: '../assets/notes/Siksha_Academy_Day_01_Student_Notes.pdf' },
     { title: 'History — Core Notes & Timeline (1857 to Modern India)', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Handwritten PDF', code: '2026-08-24_History_1857-Revolt_Notes' },
     { title: 'Political Science — Indian Constitution & Civics', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Chapter Summary', code: '2026-08-25_PolSci_Constitution_Notes' },
     { title: 'Geography — Physical & Indian Geography Atlas Guide', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Handwritten PDF', code: '2026-08-26_Geography_India-Physical_Notes' },
@@ -57,8 +58,8 @@ window.SIKSHA_APP_CONFIG = {
       title: 'Week 1 (Day 1–7): डिजिटल दुनिया से दोस्ती',
       motto: 'डर भगाओ, कंप्यूटर और मोबाइल को अपना दोस्त बनाओ।',
       days: [
-        [1, 'कोर्स का परिचय, गोल सेटिंग और डिजिटल स्किल्स से कमाई के असली उदाहरण।'],
-        [2, 'कंप्यूटर/लैपटॉप के बेसिक पार्ट्स, कीबोर्ड शॉर्टकट्स और सही तरीके से इस्तेमाल।'],
+        [1, 'Introduction to Computer & Digital World — IPO Cycle (Input → Process → Output), 4 Smart Devices, Main Parts & I/O, Calculator & Notepad Practical, 5-Q Quiz & Homework (PDF Notes Live).', 'PDF Notes'],
+        [2, 'Computer Parts & Their Functions + कीबोर्ड शॉर्टकट्स और सही तरीके से इस्तेमाल।'],
         [3, 'Hindi और English टाइपिंग की शुरुआत (सही उंगलियों का तरीका + प्रैक्टिस)।'],
         [4, 'फाइल और फोल्डर मैनेजमेंट (डेटा साफ-सुथरा कैसे रखें, ताकि ढूँढने में टाइम न लगे)।'],
         [5, 'स्मार्ट Google Search (सही जानकारी, फोटो और डॉक्यूमेंट जल्दी कैसे ढूँढें)।'],

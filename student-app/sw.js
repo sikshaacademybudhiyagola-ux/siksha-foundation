@@ -1,11 +1,11 @@
 /* Siksha Student App — Offline-First Service Worker (v1) */
-const CACHE_NAME = 'siksha-student-app-v2';
+const CACHE_NAME = 'siksha-student-app-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './styles.css?v=2',
-  './data.js?v=2',
-  './app.js?v=2',
+  './styles.css?v=3',
+  './data.js?v=3',
+  './app.js?v=3',
   './manifest.webmanifest',
   '../assets/siksha-logo.webp',
   '../assets/icon-192.png',

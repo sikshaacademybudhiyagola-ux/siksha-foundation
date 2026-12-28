@@ -1442,3 +1442,38 @@ code {
     bottom: 22px;
   }
 }
+
+/* ---------- Day 01 Notes Card & Interactive Quiz ---------- */
+.card--day1 {
+  border-color: rgba(13, 148, 136, 0.35);
+  background: linear-gradient(135deg, #f0fdfa 0%, #fffdf4 100%);
+}
+.sheet--tall { max-height: 88dvh; display: flex; flex-direction: column; }
+.sheet__body--scroll { overflow-y: auto; max-height: calc(88dvh - 60px); }
+.quiz-list { display: grid; gap: 10px; }
+.quiz-q {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.quiz-q.is-correct { border-color: #16a34a; background: #f0fdf4; }
+.quiz-q.is-wrong { border-color: #dc2626; background: #fef2f2; }
+.quiz-q p { margin: 0 0 8px; font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+.quiz-opts { display: grid; gap: 5px; }
+.quiz-opt {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.83rem; padding: 6px 8px; border-radius: 8px;
+  background: #fff; border: 1px solid var(--border); cursor: pointer;
+}
+.quiz-opt input { accent-color: var(--teal); }
+.quiz-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--navy); color: #fff;
+  font-size: 0.82rem;
+}
+.hw-box {
+  background: #fff8db; border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 12px; padding: 12px 14px; font-size: 0.82rem; line-height: 1.5; color: var(--ink);
+}
+.hw-box ol { margin: 6px 0 0; padding-left: 18px; }

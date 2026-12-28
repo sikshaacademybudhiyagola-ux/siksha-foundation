@@ -219,6 +219,7 @@
 
   /* ---------- Curated Study Vault Resource Index ---------- */
   const VAULT_ITEMS = [
+    { title: 'Day 01 Notes — Introduction to Computer & Digital World (6-Page PDF)', pillar: 'computer', pillarLabel: 'Computer Lab', format: 'PDF Notes + Quiz', code: '2026-12-28_Day01_Intro-Computer_Notes', url: 'assets/notes/Siksha_Academy_Day_01_Student_Notes.pdf' },
     { title: 'History — Core Notes & Timeline (1857 to Modern India)', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Handwritten PDF', code: '2026-08-24_History_1857-Revolt_Notes' },
     { title: 'Political Science — Indian Constitution & Civics', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Chapter Summary', code: '2026-08-25_PolSci_Constitution_Notes' },
     { title: 'Geography — Physical & Indian Geography Atlas Guide', pillar: 'arts', pillarLabel: 'BSEB Arts', format: 'Handwritten PDF', code: '2026-08-26_Geography_India-Physical_Notes' },
@@ -471,7 +472,8 @@
         <td><span class="${pillarTagClass(item.pillar)}" style="margin:0;">${escapeHtml(item.pillarLabel)}</span></td>
         <td>${escapeHtml(item.format)}</td>
         <td><code class="code-pill">${escapeHtml(item.code)}</code></td>
-        <td style="text-align:right;">
+        <td style="text-align:right;white-space:nowrap;">
+          ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="copy-btn" style="text-decoration:none;margin-right:6px;display:inline-block;background:#0d9488;color:#fff;border-color:#0d9488;">Open PDF ↗</a>` : ''}
           <button type="button" class="copy-btn" data-copy-code="${escapeHtml(item.code)}">Copy Code</button>
         </td>
       </tr>
@@ -829,7 +831,9 @@
     let tip = 'Aapka sawal badhiya hai! Is topic ko step-by-step aur aasan Hindi/English me samajhne ke liye neeche "Open in ChatGPT" button par click karein — aapka tailored prompt OpenAI ChatGPT me turant khul jayega.';
     let extraAction = '';
 
-    if (q.includes('guide') || q.includes('reel') || q.includes('verify') || q.includes('kaise join') || q.includes('how to join') || q.includes('start here')) {
+    if (q.includes('day 1') || q.includes('day 01') || q.includes('ipo') || q.includes('input') || q.includes('output') || q.includes('cpu') || q.includes('notes') || q.includes('homework')) {
+      tip = 'Day 01 Recap (Introduction to Computer & Digital World):\n• Computer = Electronic machine jo Data/Instructions ko Process karke Information deta hai.\n• IPO Cycle: Input (Keyboard/Mouse) → Process (CPU) → Output (Monitor/Printer).\n• Practical: Calculator (25+25=50) & Notepad me apna naam likhna.\n• PDF Notes (6 pages + 5-Q Quiz + Homework) #day1-notes aur Study Vault me live hai!';
+    } else if (q.includes('guide') || q.includes('reel') || q.includes('verify') || q.includes('kaise join') || q.includes('how to join') || q.includes('start here')) {
       tip = '60-Day Digital Skills Batch (Starts Mon, 28 Dec · 7:00 PM IST) join karne ke 2 easy steps:\n1. "1. Verify Profile Form" par click karke apna naam verify karein.\n2. "2. Open Classroom (00 | Start Here)" kholein.\nSecurity Rule: Live Meet link sirf Verified/Green-Listed students ko Classroom ya WhatsApp (+91 81023 20911) par milega.';
       extraAction = 'meet';
     } else if (q.includes('meet') || q.includes('join') || q.includes('class link') || q.includes('live class')) {
@@ -936,8 +940,8 @@
       title: 'Week 1 (Day 1–7): डिजिटल दुनिया से दोस्ती',
       motto: 'डर भगाओ, कंप्यूटर और मोबाइल को अपना दोस्त बनाओ।',
       days: [
-        [1, 'कोर्स का परिचय, गोल सेटिंग और डिजिटल स्किल्स से कमाई के असली उदाहरण।'],
-        [2, 'कंप्यूटर/लैपटॉप के बेसिक पार्ट्स, कीबोर्ड शॉर्टकट्स और सही तरीके से इस्तेमाल।'],
+        [1, 'Introduction to Computer & Digital World — IPO Cycle (Input → Process → Output), 4 Smart Devices, Main Parts & I/O, Calculator & Notepad Practical, 5-Q Quiz & Homework (PDF Notes Live).', 'PDF Notes'],
+        [2, 'Computer Parts & Their Functions + कीबोर्ड शॉर्टकट्स और सही तरीके से इस्तेमाल।'],
         [3, 'Hindi और English टाइपिंग की शुरुआत (सही उंगलियों का तरीका + प्रैक्टिस)।'],
         [4, 'फाइल और फोल्डर मैनेजमेंट (डेटा साफ-सुथरा कैसे रखें, ताकि ढूँढने में टाइम न लगे)।'],
         [5, 'स्मार्ट Google Search (सही जानकारी, फोटो और डॉक्यूमेंट जल्दी कैसे ढूँढें)।'],
@@ -1405,6 +1409,7 @@
   const cmdResults = $('#cmd-results');
 
   const CMD_ITEMS = [
+    { title: 'Day 01 Notes PDF (Intro to Computer)', sub: '6-page Hindi/English notes, IPO Cycle, Quiz & Homework', kind: 'PDF', href: 'assets/notes/Siksha_Academy_Day_01_Student_Notes.pdf', ext: true },
     { title: 'Siksha Student App (Installable PWA)', sub: 'Mobile app: Today, 60-Day tracker, Meet, AI Help & Profile', kind: 'App', href: 'student-app/' },
     { title: '15s Student Guide & Reel Kit', sub: '2-step onboarding + copyable Reel prompt & voiceover', kind: 'Action', run: () => openModal('guide-modal-backdrop') },
     { title: 'Join Live Google Meet', sub: 'Enter class code or open WhatsApp for today’s link', kind: 'Action', run: () => openClassroomModal('digitalSkills') },
